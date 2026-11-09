@@ -1,0 +1,3544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Org Macros</title>
+<meta name="author" content="Fabrice Niessen" />
+<meta name="description" content="Comprehensive collection of Org-mode macros for enhanced formatting, layout, navigation and dynamic content in HTML, LaTeX, and ODT exports." />
+<meta name="keywords" content="org-mode, macro, export, formatting, layout, navigation, HTML, LaTeX, ODT, color, typography" />
+<meta name="generator" content="Org Mode" />
+<style>
+kbd.kbd {background:#eee;border:none;padding:0 .25em}
+</style>
+<style>
+kbd.ikbd {background:#e8f1ff;border:1px solid #4f6fb3;padding:0 .25em}
+</style>
+<link rel="stylesheet" type="text/css" href="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/readtheorg/css/search.css"/>
+<script type="text/javascript" src="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/vendor/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/vendor/bootstrap/bootstrap.min.js"></script>
+<script type="text/javascript" src="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="file://wsl$/Ubuntu/home/fni/.dotfiles/org-html-themes/src/readtheorg/js/code-copy.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Org Macros</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org20ad1ca">Overview</a>
+<ul>
+<li><a href="#org09332c0">Description</a></li>
+<li><a href="#orgbf3f69a">Objectives</a></li>
+<li><a href="#org35fc733">Features</a></li>
+</ul>
+</li>
+<li><a href="#orgcb3fbfc">Code</a>
+<ul>
+<li><a href="#org88c6bca">Checkout</a></li>
+<li><a href="#org5fec9fe">Installation</a></li>
+<li><a href="#org494b409">Usage</a></li>
+<li><a href="#orgf337044">Macros</a></li>
+</ul>
+</li>
+<li><a href="#org26165f6">Org built-ins</a>
+<ul>
+<li><a href="#author">Author macro</a></li>
+<li><a href="#date">Date macro</a></li>
+<li><a href="#email">Email macro</a></li>
+<li><a href="#input-file">Input-file macro</a></li>
+<li><a href="#modification-time">Modification-time macro</a></li>
+<li><a href="#property">Property macro</a></li>
+<li><a href="#time">Time macro</a></li>
+<li><a href="#title">Title macro</a></li>
+</ul>
+</li>
+<li><a href="#orgec9a601">Basic formatting</a>
+<ul>
+<li><a href="#bgcolor">BgColor macro</a></li>
+<li><a href="#clearpage">Clearpage macro</a></li>
+<li><a href="#pagebreak">Pagebreak macro</a></li>
+<li><a href="#framebreak">framebreak macro</a></li>
+<li><a href="#fnb">Fnb (Beamer footnote) macro</a></li>
+<li><a href="#visfootnote">visfootnote (Beamer overlay footnote) macro</a></li>
+<li><a href="#color">Color macro</a></li>
+<li><a href="#lcolor">Lcolor macro</a></li>
+<li><a href="#fixme">Fixme macro</a></li>
+<li><a href="#highlight">Highlight macro</a></li>
+<li><a href="#hl">Hl macro</a></li>
+<li><a href="#loremipsum">LoremIpsum macro</a></li>
+<li><a href="#newline">Newline macro</a></li>
+<li><a href="#redact">Redact macro</a></li>
+<li><a href="#kbd">Kbd macro</a></li>
+<li><a href="#ikbd">Ikbd macro</a></li>
+<li><a href="#idx">Idx macro</a></li>
+<li><a href="#sup">Sup macro</a></li>
+</ul>
+</li>
+<li><a href="#org7982d0e">Advanced</a>
+<ul>
+<li><a href="#dvipng-when-odt">Dvipng-when-odt macro</a></li>
+<li><a href="#if-latex-else">If-latex-else macro</a></li>
+<li><a href="#if-html-else">If-html-else macro</a></li>
+<li><a href="#raw-latex">Raw-latex macro</a></li>
+<li><a href="#raw-html">Raw-html macro</a></li>
+<li><a href="#pause">pause (Beamer overlay) macros</a></li>
+<li><a href="#style">Style macro</a></li>
+</ul>
+</li>
+<li><a href="#org854aa68">Generic</a>
+<ul>
+<li><a href="#image">Image macro</a></li>
+<li><a href="#version-history">Version-history macro</a></li>
+<li><a href="#git-version">Git-version macro</a></li>
+</ul>
+</li>
+<li><a href="#orgf3b42c7">Layout</a>
+<ul>
+<li><a href="#vspace">Vspace macro</a></li>
+<li><a href="#vsp">Vsp macro</a></li>
+<li><a href="#collapse">Collapse macro</a></li>
+<li><a href="#info">Info macro</a></li>
+<li><a href="#minipage">Minipage macro</a></li>
+<li><a href="#note">Note macro</a></li>
+<li><a href="#panel">Panel macro</a></li>
+<li><a href="#tip">Tip macro</a></li>
+<li><a href="#warning">Warning macro</a></li>
+<li><a href="#orga0eec9d">Vertically aligning table row contents</a></li>
+</ul>
+</li>
+<li><a href="#org88a1e8d">Navigation and lists</a>
+<ul>
+<li><a href="#toc">Toc macro</a></li>
+<li><a href="#org669622d">Listing</a></li>
+</ul>
+</li>
+<li><a href="#orgddc4458">See also</a></li>
+<li><a href="#orgdf7730f">Dev tools</a>
+<ul>
+<li><a href="#twitter-share-link-button">Twitter &ldquo;Share a link&rdquo;</a></li>
+</ul>
+</li>
+<li><a href="#org7cccb3e">Contributing</a>
+<ul>
+<li><a href="#orgc2a6429">Issues</a></li>
+<li><a href="#orgb2df760">Patches</a></li>
+<li><a href="#orgca8b538">Donations</a></li>
+</ul>
+</li>
+<li><a href="#org95bad7e">License</a></li>
+</ul>
+</div>
+</div>
+<a href="http://opensource.org/licenses/GPL-3.0">
+  <img src="http://img.shields.io/:license-gpl-blue.svg" alt=":license-gpl-blue.svg" />
+</a>
+
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VCVAS6KPDQ4JC&lc=BE&item_number=org%2dhtml%2dthemes&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_LG%2egif%3aNonHosted">
+  <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" alt="btn_donate_LG.gif" />
+</a>
+
+<p>
+#+begin_quote
+[!TIP]
+</p>
+<div id="outline-container-org4d29eac" class="outline-4">
+<h4 id="org4d29eac">Transform your Emacs experience in Paris from 24 to 28 November 2025!</h4>
+<div class="outline-text-4" id="text-org4d29eac">
+<p>
+Unlock unparalleled productivity with my exclusive &ldquo;EmacsBoost&rdquo; course!*
+</p>
+
+<p>
+Are you ready to <i>supercharge your productivity</i> and become an unstoppable Emacs
+ninja?  This is the opportunity you&rsquo;ve been waiting for!
+</p>
+
+<p>
+<b>What you&rsquo;ll learn:</b>
+</p>
+<ul class="org-ul">
+<li>Expertly master Emacs from the ground up to advanced techniques that set you
+apart.</li>
+<li><i>Maximize your editing efficiency</i> and elevate your workflow to new heights.</li>
+<li>Personalize Emacs to perfectly fit your unique style and needs.</li>
+<li>And much more tips and tricks!</li>
+</ul>
+
+<p>
+<b>Who should join:</b>
+</p>
+
+<p>
+This course is designed for everyone passionate about Emacs &ndash; from curious
+beginners to seasoned users looking to refine their skills.
+</p>
+
+<p>
+<b>Why choose my course?</b>
+</p>
+<ul class="org-ul">
+<li>Learn from an expert instructor with over 26 years of Emacs mastery.</li>
+<li>Engage in <i>dynamic hands-on exercises</i> that reinforce and enhance your learning
+journey.</li>
+<li>Enjoy <i>exclusive networking opportunities</i> with fellow Emacs enthusiasts who
+share your passion.</li>
+<li>Experience personalized guidance tailored just for you.</li>
+</ul>
+
+<p>
+Seize this exceptional opportunity to elevate your Emacs skills to new levels!
+<br />
+</p>
+
+<p>
+Visit <a href="https://emacsboost.com/en/">https://emacsboost.com/en/</a> for more details, course dates and locations,
+and to <i>secure your place today</i>.
+#+end_quote
+</p>
+</div>
+</div>
+<div id="outline-container-org20ad1ca" class="outline-2">
+<h2 id="org20ad1ca">Overview</h2>
+<div class="outline-text-2" id="text-org20ad1ca">
+</div>
+<div id="outline-container-org09332c0" class="outline-3">
+<h3 id="org09332c0">Description</h3>
+<div class="outline-text-3" id="text-org09332c0">
+<p>
+The <b>macros</b> in Org allow you to add text or code to an Org document that will be
+<b>expanded during export</b>: the text between the 3 pairs of accolades is expanded
+so that readers can see it in the exported versions of the document.
+</p>
+
+<p>
+Some people (such as me) use it to construct complex HTML or LaTeX code.
+</p>
+</div>
+</div>
+<div id="outline-container-orgbf3f69a" class="outline-3">
+<h3 id="orgbf3f69a">Objectives</h3>
+<div class="outline-text-3" id="text-orgbf3f69a">
+<p>
+Using macros allows you to <b>insert dynamic content</b> or <b>add extra functionality</b> in
+exports of an Org document.
+</p>
+</div>
+</div>
+<div id="outline-container-org35fc733" class="outline-3">
+<h3 id="org35fc733">Features</h3>
+<div class="outline-text-3" id="text-org35fc733">
+<p>
+These <a href="https://github.com/fniessen/org-macros">Org-macros</a> have been tested for HTML exports.
+</p>
+
+<p>
+FIXME They will be soon made available for PDF exports.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgcb3fbfc" class="outline-2">
+<h2 id="orgcb3fbfc">Code</h2>
+<div class="outline-text-2" id="text-orgcb3fbfc">
+</div>
+<div id="outline-container-org88c6bca" class="outline-3">
+<h3 id="org88c6bca">Checkout</h3>
+<div class="outline-text-3" id="text-org88c6bca">
+<p>
+Use this command to check out the latest source code of the project from the
+Git repository hosted at <a href="https://github.com/fniessen/org-macros">GitHub</a>:
+</p>
+
+<pre class="example">
+git clone https://github.com/fniessen/org-macros
+</pre>
+</div>
+</div>
+<div id="outline-container-org5fec9fe" class="outline-3">
+<h3 id="org5fec9fe">Installation</h3>
+<div class="outline-text-3" id="text-org5fec9fe">
+<p>
+Load the macro definitions via:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+INCLUDE:   /PATH/TO/org/setup/org-macros.setup</span>
+</code></pre>
+</div>
+
+<div class="info" id="org1be7e02">
+<p>
+As there are Babel code blocks inside the <code>org/setup/org-macros.setup</code> file, it needs to
+be loaded via the <code>#+INCLUDE:</code> directive, not via a <code>#+SETUPFILE:</code>!
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org494b409" class="outline-3">
+<h3 id="org494b409">Usage</h3>
+<div class="outline-text-3" id="text-org494b409">
+<p>
+Once you&rsquo;ve cloned <a href="https://github.com/fniessen/org-macros">Org-macros</a>, many macros will be ready to use within your Org
+files.
+</p>
+
+<p>
+You can <b>invoke macros</b> anywhere in the document (even in code examples).
+</p>
+
+<p>
+Examples:
+</p>
+
+<ul class="org-ul">
+<li><p>
+With no arguments:
+</p>
+
+<pre class="example" id="org41a839e">
+  {{{macro-name}}}
+</pre></li>
+
+<li><p>
+With arguments:
+</p>
+
+<pre class="example" id="orgecb6f48">
+  {{{macro-name(arg1,arg2)}}}
+</pre></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf337044" class="outline-3">
+<h3 id="orgf337044">Macros</h3>
+<div class="outline-text-3" id="text-orgf337044">
+<p>
+Below is a list of the few macros currently available.
+</p>
+</div>
+<div id="outline-container-org3f36902" class="outline-4">
+<h4 id="org3f36902">Org built-ins</h4>
+<div class="outline-text-4" id="text-org3f36902">
+<ul class="org-ul">
+<li><a href="#author">author</a> macro</li>
+<li><a href="#date">date</a> macro</li>
+<li><a href="#email">email</a> macro</li>
+<li><a href="#input-file">input-file</a> macro</li>
+<li><a href="#modification-time">modification-time</a> macro</li>
+<li><a href="#property">property</a> macro</li>
+<li><a href="#time">time</a> macro</li>
+<li><a href="#title">title</a> macro</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge4a4017" class="outline-4">
+<h4 id="orge4a4017">Basic formatting</h4>
+<div class="outline-text-4" id="text-orge4a4017">
+<ul class="org-ul">
+<li><a href="#bgcolor">bgcolor</a> macro</li>
+<li><a href="#clearpage">clearpage</a> macro</li>
+<li><a href="#pagebreak">pagebreak</a> macro</li>
+<li><a href="#framebreak">framebreak</a> macro</li>
+<li><a href="#fnb">fnb</a> macro</li>
+<li><a href="#visfootnote">visfootnote</a> macro</li>
+<li><a href="#color">color</a> macro</li>
+<li><a href="#lcolor">lcolor</a> macro</li>
+<li><a href="#fixme">fixme</a> macro</li>
+<li><a href="#highlight">highlight</a> macro</li>
+<li><a href="#hl">hl</a> macro</li>
+<li><a href="#loremipsum">loremipsum</a> macro</li>
+<li><a href="#newline">newline</a> macro</li>
+<li><a href="#redact">redact</a> macro</li>
+<li><a href="#kbd">kbd</a> macro</li>
+<li><a href="#ikbd">ikbd</a> macro</li>
+<li><a href="#idx">idx</a> macro</li>
+<li><a href="#sup">sup</a> macro</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0012b5f" class="outline-4">
+<h4 id="org0012b5f">Advanced</h4>
+<div class="outline-text-4" id="text-org0012b5f">
+<ul class="org-ul">
+<li><a href="#dvipng-when-odt">dvipng-when-odt</a> macro</li>
+<li><a href="#if-latex-else">if-latex-else</a> macro</li>
+<li><a href="#if-html-else">if-html-else</a> macro</li>
+<li><a href="#raw-latex">raw-latex</a> macro</li>
+<li><a href="#raw-html">raw-html</a> macro</li>
+<li><a href="#pause">pause (Beamer overlay)</a> macros</li>
+<li><a href="#style">style</a> macro</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga8e4613" class="outline-4">
+<h4 id="orga8e4613">Generic macros</h4>
+<div class="outline-text-4" id="text-orga8e4613">
+<ul class="org-ul">
+<li><a href="#image">image</a> macro</li>
+<li><code>recently-updated</code> macro</li>
+<li><code>tasklist</code> macro</li>
+<li><a href="#git-version">git-version</a> macro</li>
+<li><a href="#version-history">version-history</a> macro</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5013c54" class="outline-4">
+<h4 id="org5013c54">Layout</h4>
+<div class="outline-text-4" id="text-org5013c54">
+<ul class="org-ul">
+<li><a href="#vspace">vspace</a> macro</li>
+<li><a href="#vsp">vsp</a> macro</li>
+<li><a href="#collapse">collapse</a> macro</li>
+<li><a href="#info">info</a> macro</li>
+<li><a href="#minipage">minipage</a> macro</li>
+<li><a href="#note">note</a> macro</li>
+<li><a href="#panel">panel</a> macro</li>
+<li><a href="#tip">tip</a> macro</li>
+<li><a href="#warning">warning</a> macro</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgacdcd41" class="outline-4">
+<h4 id="orgacdcd41">Navigation and lists</h4>
+<div class="outline-text-4" id="text-orgacdcd41">
+<ul class="org-ul">
+<li><code>children</code> macro (to display child pages)</li>
+<li><a href="#toc">toc</a> macro</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgeb37be9" class="outline-4">
+<h4 id="orgeb37be9">Dev tools</h4>
+<div class="outline-text-4" id="text-orgeb37be9">
+<ul class="org-ul">
+<li><a href="#twitter-share-link-button">twitter-share-link-button</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org26165f6" class="outline-2">
+<h2 id="org26165f6">Org built-ins</h2>
+<div class="outline-text-2" id="text-org26165f6">
+</div>
+<div id="outline-container-author" class="outline-3">
+<h3 id="author">Author macro</h3>
+<div class="outline-text-3" id="text-author">
+<p>
+The <code>author</code> macro outputs a list of users who have created or edited the
+document.
+</p>
+</div>
+<div id="outline-container-org5e5d4ee" class="outline-4">
+<h4 id="org5e5d4ee">Parameters</h4>
+<div class="outline-text-4" id="text-org5e5d4ee">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org680cbea" class="outline-4">
+<h4 id="org680cbea">Examples</h4>
+<div class="outline-text-4" id="text-org680cbea">
+<p>
+People who have created and edited this document: Fabrice Niessen.
+</p>
+</div>
+</div>
+<div id="outline-container-orgef5ddcc" class="outline-4">
+<h4 id="orgef5ddcc">See also</h4>
+<div class="outline-text-4" id="text-orgef5ddcc">
+<p>
+Option <code>#+AUTHOR:</code>.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-date" class="outline-3">
+<h3 id="date">Date macro</h3>
+<div class="outline-text-3" id="text-date">
+<p>
+The <code>date</code> macro outputs the <b>date and time</b> specified in the document.
+</p>
+</div>
+<div id="outline-container-org8c02a40" class="outline-4">
+<h4 id="org8c02a40">Parameters</h4>
+<div class="outline-text-4" id="text-org8c02a40">
+<ol class="org-ol">
+<li><b>Format string</b> understood by <code>format-time-string</code>.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgbab67d9" class="outline-4">
+<h4 id="orgbab67d9">Examples</h4>
+<div class="outline-text-4" id="text-orgbab67d9">
+<p>
+The date of this document is:  or .
+</p>
+</div>
+</div>
+<div id="outline-container-org1b9b7d4" class="outline-4">
+<h4 id="org1b9b7d4">See also</h4>
+<div class="outline-text-4" id="text-org1b9b7d4">
+<ul class="org-ul">
+<li>Option <code>#+DATE:</code> (for the whole document).</li>
+<li>Property <code>:EXPORT_DATE:</code> (for specific subtrees).</li>
+<li><a href="#modification-time">modification-time</a> macro.</li>
+<li><a href="#time">time</a> macro.</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-email" class="outline-3">
+<h3 id="email">Email macro</h3>
+<div class="outline-text-3" id="text-email">
+<p>
+The <code>email</code> macro outputs the email of the author(s).
+</p>
+</div>
+<div id="outline-container-orgd7ad0aa" class="outline-4">
+<h4 id="orgd7ad0aa">Parameters</h4>
+<div class="outline-text-4" id="text-orgd7ad0aa">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org56df768" class="outline-4">
+<h4 id="org56df768">Examples</h4>
+<div class="outline-text-4" id="text-org56df768">
+<p>
+The email of this document is: (concat &ldquo;fniessen&rdquo; at-sign &ldquo;pirilampo.org&rdquo;).
+</p>
+</div>
+</div>
+<div id="outline-container-org43c21be" class="outline-4">
+<h4 id="org43c21be">See also</h4>
+<div class="outline-text-4" id="text-org43c21be">
+<p>
+Option <code>#+EMAIL:</code>.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-input-file" class="outline-3">
+<h3 id="input-file">Input-file macro</h3>
+<div class="outline-text-3" id="text-input-file">
+<p>
+The <code>input-file</code> macro displays the name of the input Org file.
+</p>
+</div>
+<div id="outline-container-org89a2d59" class="outline-4">
+<h4 id="org89a2d59">Parameters</h4>
+<div class="outline-text-4" id="text-org89a2d59">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org27d5971" class="outline-4">
+<h4 id="org27d5971">Examples</h4>
+<div class="outline-text-4" id="text-org27d5971">
+<p>
+The input file name for this document is: README.org.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-modification-time" class="outline-3">
+<h3 id="modification-time">Modification-time macro</h3>
+<div class="outline-text-3" id="text-modification-time">
+<p>
+The <code>modification-time</code> macro outputs the <b>modification date and time</b> <i>of</i> the file
+being exported.
+</p>
+</div>
+<div id="outline-container-org4d32595" class="outline-4">
+<h4 id="org4d32595">Parameters</h4>
+<div class="outline-text-4" id="text-org4d32595">
+<ol class="org-ol">
+<li><b>Format string</b> understood by <code>format-time-string</code>.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org7c68a81" class="outline-4">
+<h4 id="org7c68a81">Examples</h4>
+<div class="outline-text-4" id="text-org7c68a81">
+<p>
+This document was last modified on: 2026-11-09 Mon 16:00.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb6fa49a" class="outline-4">
+<h4 id="orgb6fa49a">See also</h4>
+<div class="outline-text-4" id="text-orgb6fa49a">
+<ul class="org-ul">
+<li><a href="#date">date</a> macro.</li>
+<li><a href="#time">time</a> macro.</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-property" class="outline-3">
+<h3 id="property">Property macro</h3>
+<div class="outline-text-3" id="text-property">
+<p>
+The <code>property</code> macro outputs &hellip;
+</p>
+</div>
+<div id="outline-container-org4732edc" class="outline-4">
+<h4 id="org4732edc">Parameters</h4>
+<div class="outline-text-4" id="text-org4732edc">
+<ol class="org-ol">
+<li>Node property name.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orga9cebe1" class="outline-4">
+<h4 id="orga9cebe1">Examples</h4>
+<div class="outline-text-4" id="text-orga9cebe1">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-level-1">* 1 </span><span class="org-org-level-1"><span class="org-org-todo">TODO</span></span><span class="org-org-level-1"> Do it!</span>
+<span class="org-org-drawer">:PROPERTIES:</span>
+<span class="org-org-special-keyword">:Effort:</span>   <span class="org-org-property-value">1:00</span>
+<span class="org-org-drawer">:END:</span>
+
+This task should take no more than <span class="org-org-macro">property(Effort)</span> hours.
+</code></pre>
+</div>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-time" class="outline-3">
+<h3 id="time">Time macro</h3>
+<div class="outline-text-3" id="text-time">
+<p>
+The <code>time</code> macro outputs the <b>current date and time</b> <i>when</i> the document is being
+exported.
+</p>
+</div>
+<div id="outline-container-org87c53ab" class="outline-4">
+<h4 id="org87c53ab">Parameters</h4>
+<div class="outline-text-4" id="text-org87c53ab">
+<ol class="org-ol">
+<li><b>Format string</b> understood by <code>format-time-string</code>.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org5a6c433" class="outline-4">
+<h4 id="org5a6c433">Examples</h4>
+<div class="outline-text-4" id="text-org5a6c433">
+<p>
+This document was last exported on: 2026-11-09 Mon 16:01.
+</p>
+</div>
+</div>
+<div id="outline-container-org35bd087" class="outline-4">
+<h4 id="org35bd087">See also</h4>
+<div class="outline-text-4" id="text-org35bd087">
+<ul class="org-ul">
+<li><a href="#date">date</a> macro.</li>
+<li><a href="#modification-time">modification-time</a> macro.</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-title" class="outline-3">
+<h3 id="title">Title macro</h3>
+<div class="outline-text-3" id="text-title">
+<p>
+The <code>title</code> macro outputs the document title.
+</p>
+</div>
+<div id="outline-container-org21f75a3" class="outline-4">
+<h4 id="org21f75a3">Parameters</h4>
+<div class="outline-text-4" id="text-org21f75a3">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org50afffa" class="outline-4">
+<h4 id="org50afffa">Examples</h4>
+<div class="outline-text-4" id="text-org50afffa">
+<p>
+The title of this document is: Org Macros.
+</p>
+</div>
+</div>
+<div id="outline-container-org6cc1abf" class="outline-4">
+<h4 id="org6cc1abf">See also</h4>
+<div class="outline-text-4" id="text-org6cc1abf">
+<p>
+Option <code>#+TITLE:</code>.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgec9a601" class="outline-2">
+<h2 id="orgec9a601">Basic formatting</h2>
+<div class="outline-text-2" id="text-orgec9a601">
+</div>
+<div id="outline-container-bgcolor" class="outline-3">
+<h3 id="bgcolor">BgColor macro</h3>
+<div class="outline-text-3" id="text-bgcolor">
+<p>
+The <code>bgcolor</code> macro allows you to change the background color of a block of text.
+</p>
+</div>
+<div id="outline-container-orgeb5729b" class="outline-4">
+<h4 id="orgeb5729b">Code</h4>
+<div class="outline-text-4" id="text-orgeb5729b">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: bgcolor (eval (if (string-prefix-p "#" $1) (format "@@latex:\\colorbox[HTML]{%s}{%s}@@ @@html:&lt;div style=\"background-color: %s;\"&gt;%s&lt;/div&gt;@@" (substring $1 1) $2 $1 $2) (format "@@latex:\\colorbox{%s}{%s}@@ @@html:&lt;div style=\"background-color: %s;\"&gt;%s&lt;/div&gt;@@" $1 $2 $1 $2)))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgbadb957" class="outline-4">
+<h4 id="orgbadb957">Parameters</h4>
+<div class="outline-text-4" id="text-orgbadb957">
+<ol class="org-ol">
+<li>Color name or hexadecimal code.</li>
+<li>Text you want to color.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org2eea783" class="outline-4">
+<h4 id="org2eea783">Examples</h4>
+<div class="outline-text-4" id="text-org2eea783">
+<p>
+<div style="background-color: red;"> This information is important.</div>
+<div style="background-color: #E0E0E0;"> This other isn't.</div>
+</p>
+
+<p>
+Common color names are supported by most Org exporters (HTML, LaTeX):
+</p>
+
+<p>
+<div style="background-color: red;"> Attention importante !</div>
+<div style="background-color: orange;"> En cours de traitement</div>
+<div style="background-color: yellow;"> Conseil utile</div>
+<div style="background-color: green;"> Action validée</div>
+<div style="background-color: blue;"> Information</div>
+<div style="background-color: purple;"> Objectif clé</div>
+<div style="background-color: violet;"> Particularité</div>
+</p>
+
+<p>
+You can also use hexadecimal color codes (to match an existing design palette):
+</p>
+
+<p>
+<div style="background-color: #FF6B6B;"> Erreur critique</div>
+<div style="background-color: #4ECDC4;"> Succès confirmé</div>
+<div style="background-color: #45B7D1;"> Lien externe</div>
+</p>
+</div>
+</div>
+<div id="outline-container-org6bf8bc4" class="outline-4">
+<h4 id="org6bf8bc4">See also</h4>
+<div class="outline-text-4" id="text-org6bf8bc4">
+<ul class="org-ul">
+<li><a href="#color">color</a> macro</li>
+<li><a href="#highlight">highlight</a> macro</li>
+<li><a href="#hl">hl</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-clearpage" class="outline-3">
+<h3 id="clearpage">Clearpage macro</h3>
+<div class="outline-text-3" id="text-clearpage">
+<p>
+The <code>clearpage</code> macro forces a page break in all supported export backends.
+</p>
+
+<p>
+In LaTeX, it also flushes pending floats before starting the new page.
+</p>
+
+<p>
+In HTML, the page break is not visible on screen, but it is applied when
+printing.
+</p>
+</div>
+<div id="outline-container-orgf6b5fcf" class="outline-4">
+<h4 id="orgf6b5fcf">Code</h4>
+<div class="outline-text-4" id="text-orgf6b5fcf">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: clearpage @@latex:\clearpage@@ @@html:&lt;div style="page-break-after: always;"&gt;&amp;nbsp;&lt;/div&gt;@@ @@odt:&lt;text:p text:style-name="PageBreak"/&gt;@@</span>
+</code></pre>
+</div>
+
+<div class="warning" id="orgf700296">
+<p>
+For ODT export, this macro relies on a custom paragraph style named <code>PageBreak</code>.
+</p>
+
+<p>
+The <code>text:p</code> element used by the macro is an OpenDocument Text element. It is only
+valid in the context of an ODT document where the <code>text</code> namespace is declared,
+which is normally the case in <code>content.xml</code> generated by Org-mode.
+</p>
+
+<p>
+The <code>PageBreak</code> paragraph style must be defined in the <code>styles.xml</code> file of the
+generated ODT document.
+</p>
+
+<p>
+Add the following style definition:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-xml"><code><span class="org-nxml-tag-delimiter">&lt;</span><span class="org-nxml-element-prefix">style</span><span class="org-nxml-element-colon">:</span><span class="org-nxml-element-local-name">style</span> <span class="org-nxml-attribute-prefix">style</span><span class="org-nxml-attribute-colon">:</span><span class="org-nxml-attribute-local-name">name</span>=<span class="org-string">"PageBreak"</span>
+<span class="org-nxml-attribute-prefix">style</span><span class="org-nxml-attribute-colon">:</span><span class="org-nxml-attribute-local-name">family</span>=<span class="org-string">"paragraph"</span>
+<span class="org-nxml-attribute-prefix">style</span><span class="org-nxml-attribute-colon">:</span><span class="org-nxml-attribute-local-name">parent-style-name</span>=<span class="org-string">"Text_20_body"</span><span class="org-nxml-tag-delimiter">&gt;</span>
+<span class="org-nxml-tag-delimiter">&lt;</span><span class="org-nxml-element-prefix">style</span><span class="org-nxml-element-colon">:</span><span class="org-nxml-element-local-name">paragraph-properties</span> <span class="org-nxml-attribute-prefix">fo</span><span class="org-nxml-attribute-colon">:</span><span class="org-nxml-attribute-local-name">break-before</span>=<span class="org-string">"page"</span><span class="org-nxml-tag-slash">/</span><span class="org-nxml-tag-delimiter">&gt;</span>
+<span class="org-nxml-tag-delimiter">&lt;</span><span class="org-nxml-tag-slash">/</span><span class="org-nxml-element-prefix">style</span><span class="org-nxml-element-colon">:</span><span class="org-nxml-element-local-name">style</span><span class="org-nxml-tag-delimiter">&gt;</span>
+</code></pre>
+</div>
+
+<p>
+For details on defining custom ODT styles in Org-mode, see:
+<a href="https://www.gnu.org/software/emacs/manual/html_node/org/Advanced-topics-in-ODT-export.html#Creating-one_002doff-styles">Creating one-off styles</a>.
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-orgfbaeeaa" class="outline-4">
+<h4 id="orgfbaeeaa">Parameters</h4>
+<div class="outline-text-4" id="text-orgfbaeeaa">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-orgfb0ce59" class="outline-4">
+<h4 id="orgfb0ce59">Examples</h4>
+<div class="outline-text-4" id="text-orgfb0ce59">
+<p>
+Insert a forced page break:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">clearpage</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfa8fd4d" class="outline-4">
+<h4 id="orgfa8fd4d">See also</h4>
+<div class="outline-text-4" id="text-orgfa8fd4d">
+<ul class="org-ul">
+<li><a href="#pagebreak">pagebreak</a> macro</li>
+<li><a href="#framebreak">framebreak</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-pagebreak" class="outline-3">
+<h3 id="pagebreak">Pagebreak macro</h3>
+<div class="outline-text-3" id="text-pagebreak">
+<p>
+The <code>pagebreak</code> macro forces a page break without flushing floats.
+</p>
+
+<p>
+Its behavior is equivalent to <code>\newpage</code> in LaTeX.
+</p>
+
+<p>
+In HTML, the page break is not visible in the browser, but it is applied when
+printing.
+</p>
+</div>
+<div id="outline-container-org06cc120" class="outline-4">
+<h4 id="org06cc120">Code</h4>
+<div class="outline-text-4" id="text-org06cc120">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: pagebreak @@latex:\newpage@@ @@html:&lt;div style="page-break-before: always;"&gt;&amp;nbsp;&lt;/div&gt;@@ @@odt:&lt;text:p text:style-name="PageBreak"/&gt;@@</span>
+</code></pre>
+</div>
+
+<div class="warning" id="orge72b4b5">
+<p>
+ODT requirements &ndash; As with <code>clearpage</code>, ODT export requires the <code>PageBreak</code>
+paragraph style to be defined in <code>styles.xml</code>. The same style definition can be
+reused.
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org68fb5f0" class="outline-4">
+<h4 id="org68fb5f0">Parameters</h4>
+<div class="outline-text-4" id="text-org68fb5f0">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org8090742" class="outline-4">
+<h4 id="org8090742">Examples</h4>
+<div class="outline-text-4" id="text-org8090742">
+<p>
+Insert a simple page break:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">pagebreak</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org492f9c9" class="outline-4">
+<h4 id="org492f9c9">See also</h4>
+<div class="outline-text-4" id="text-org492f9c9">
+<ul class="org-ul">
+<li><a href="#clearpage">clearpage</a> macro</li>
+<li><a href="#framebreak">framebreak</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-framebreak" class="outline-3">
+<h3 id="framebreak">framebreak macro</h3>
+<div class="outline-text-3" id="text-framebreak">
+<p>
+The <code>framebreak</code> (or <code>framebreak---</code>) macro inserts a Beamer frame break.
+</p>
+
+<p>
+It is equivalent to the Beamer command <code>\framebreak</code>. It is useful to split
+a single frame into multiple slides at a precise point.
+</p>
+
+<p>
+This macro is intended for Beamer export only. It has no effect for non-Beamer
+backends.
+</p>
+</div>
+<div id="outline-container-org3b91f25" class="outline-4">
+<h4 id="org3b91f25">Code</h4>
+<div class="outline-text-4" id="text-org3b91f25">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: framebreak @@beamer:\framebreak@@</span>
+<span class="org-org-meta-line">#+MACRO: framebreak--- @@beamer:\framebreak@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2f1b31e" class="outline-4">
+<h4 id="org2f1b31e">Parameters</h4>
+<div class="outline-text-4" id="text-org2f1b31e">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org181cf4a" class="outline-4">
+<h4 id="org181cf4a">Examples</h4>
+<div class="outline-text-4" id="text-org181cf4a">
+<p>
+Insert a frame break inside a frame:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-level-1">* 1 My slide title</span>
+<span class="org-org-drawer">:PROPERTIES:</span>
+<span class="org-org-special-keyword">:BEAMER_opt:</span> <span class="org-org-property-value">allowframebreaks</span>
+<span class="org-org-drawer">:END:</span>
+
+First part of the frame.
+
+<span class="org-org-macro">framebreak---</span>
+
+Second part of the same frame (exported as the next slide).
+</code></pre>
+</div>
+
+<p>
+You can also insert multiple breaks:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>Part 1. <span class="org-org-macro">framebreak</span>
+Part 2. <span class="org-org-macro">framebreak</span>
+Part 3.
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfebf9e5" class="outline-4">
+<h4 id="orgfebf9e5">Remarks</h4>
+<div class="outline-text-4" id="text-orgfebf9e5">
+<p>
+For the &ldquo;split into multiple slides&rdquo; behavior, Beamer frames typically need the
+<code>allowframebreaks</code> option (for example via <code>:BEAMER_OPT: allowframebreaks</code>).
+</p>
+
+<p>
+Without <code>allowframebreaks</code>, Beamer may not split the frame as expected.
+</p>
+</div>
+</div>
+<div id="outline-container-org02f15f8" class="outline-4">
+<h4 id="org02f15f8">See also</h4>
+<div class="outline-text-4" id="text-org02f15f8">
+<ul class="org-ul">
+<li><a href="#clearpage">clearpage</a> macro</li>
+<li><a href="#pagebreak">pagebreak</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-fnb" class="outline-3">
+<h3 id="fnb">Fnb (Beamer footnote) macro</h3>
+<div class="outline-text-3" id="text-fnb">
+<p>
+The <code>fnb</code> macro inserts a raw LaTeX footnote using the <code>\footnote{...}</code> command.
+</p>
+
+<p>
+Unlike Org&rsquo;s native footnotes, this macro bypasses Org&rsquo;s footnote processing and
+injects the LaTeX command directly into the exported document.
+</p>
+
+<p>
+This is particularly useful in Beamer presentations, where direct control over
+footnote rendering may be desirable.
+</p>
+</div>
+<div id="outline-container-org73dcf74" class="outline-4">
+<h4 id="org73dcf74">Code</h4>
+<div class="outline-text-4" id="text-org73dcf74">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: fnb @@latex:\footnote{$1}@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgee08299" class="outline-4">
+<h4 id="orgee08299">Parameters</h4>
+<div class="outline-text-4" id="text-orgee08299">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Parameter</th>
+<th scope="col" class="org-left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>$1</code></td>
+<td class="org-left">Footnote text to insert.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org67cf965" class="outline-4">
+<h4 id="org67cf965">Examples</h4>
+<div class="outline-text-4" id="text-org67cf965">
+<p>
+Insert a footnote in a Beamer slide:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>Here is some text <span class="org-org-macro">fnb(This is a footnote.)</span>.
+</code></pre>
+</div>
+
+<p>
+which expands to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>Here is some text <span class="org-comment">@@</span><span class="org-org-tag">latex:</span><span class="org-org-latex-and-related">\footnote{</span>This is a footnote.}<span class="org-comment">@@</span>.
+</code></pre>
+</div>
+
+<p>
+and produces:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code><span class="org-font-latex-sedate"><span class="org-keyword">\footnote</span></span>{<span class="org-constant">This is a footnote.</span>}
+</code></pre>
+</div>
+
+<p>
+during LaTeX/Beamer export.
+</p>
+</div>
+</div>
+<div id="outline-container-org1f965e5" class="outline-4">
+<h4 id="org1f965e5">Advantages</h4>
+<div class="outline-text-4" id="text-org1f965e5">
+<ul class="org-ul">
+<li>Full control over the generated LaTeX code.</li>
+<li>Avoids potential issues with Org footnote conversion in Beamer frames.</li>
+<li>Useful when the document is intended exclusively for LaTeX/Beamer PDF output.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8259ce2" class="outline-4">
+<h4 id="org8259ce2">Limitations</h4>
+<div class="outline-text-4" id="text-org8259ce2">
+<ul class="org-ul">
+<li>Produces no output for non-LaTeX export backends.</li>
+<li>Not portable across export formats.</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-visfootnote" class="outline-3">
+<h3 id="visfootnote">visfootnote (Beamer overlay footnote) macro</h3>
+<div class="outline-text-3" id="text-visfootnote">
+<p>
+The <code>visfootnote</code> macro provides a shortcut for inserting Beamer footnotes that
+appear only on specific overlays.
+</p>
+
+<p>
+It wraps a custom Beamer command based on <code>\visible</code> and <code>\footnote</code>, allowing
+footnotes to participate in overlay specifications in the same way as other
+Beamer content.
+</p>
+
+<p>
+This macro is useful when revealing slide content progressively and a footnote
+should appear only when the associated content becomes visible.
+</p>
+</div>
+<div id="outline-container-orgc7506d9" class="outline-4">
+<h4 id="orgc7506d9">Code</h4>
+<div class="outline-text-4" id="text-orgc7506d9">
+<p>
+The underlying Beamer command (see <code>beamer-only.setup</code>):
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code><span class="org-comment-delimiter">% </span><span class="org-comment">Footnote visible only on the specified overlays.
+</span><span class="org-font-latex-sedate"><span class="org-keyword"><span class="org-font-latex-warning">\</span></span></span><span class="org-font-latex-sedate"><span class="org-keyword">newcommand</span></span>&lt;&gt;{<span class="org-font-latex-sedate">\visfootnote</span>}[1]{<span class="org-comment">%
+</span>  <span class="org-font-latex-sedate">\visible</span>#2{<span class="org-font-latex-sedate"><span class="org-keyword"><span class="org-font-latex-warning">\</span></span></span><span class="org-font-latex-sedate"><span class="org-keyword">footnote</span></span>#2[frame]{#1}}<span class="org-comment">%
+</span>}
+</code></pre>
+</div>
+
+<p>
+The Org macro:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: visfootnote @@beamer:\visfootnote&lt;$1&gt;{$2}@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org339bc4a" class="outline-4">
+<h4 id="org339bc4a">Parameters</h4>
+<div class="outline-text-4" id="text-org339bc4a">
+<p>
+The macro accepts two parameters:
+</p>
+
+<ol class="org-ol">
+<li>An overlay specification.</li>
+<li>The footnote text.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orga122f76" class="outline-4">
+<h4 id="orga122f76">Examples</h4>
+<div class="outline-text-4" id="text-orga122f76">
+<div class="org-src-container">
+<pre class="src src-org"><code>Git was created by Linus Torvalds.
+<span class="org-org-macro">visfootnote(2-,Initial development started in 2005.)</span>
+</code></pre>
+</div>
+
+<p>
+Exports to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code>Git was created by Linus Torvalds.
+<span class="org-font-latex-sedate">\visfootnote</span>&lt;2-&gt;{Initial development started in 2005.}
+</code></pre>
+</div>
+
+<p>
+The footnote is hidden on the first overlay and becomes visible starting from
+overlay 2.
+</p>
+</div>
+</div>
+<div id="outline-container-orgeeaee91" class="outline-4">
+<h4 id="orgeeaee91">Typical Usage</h4>
+<div class="outline-text-4" id="text-orgeeaee91">
+<p>
+The macro is particularly useful together with progressive disclosure:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>- First point.
+- Second point. <span class="org-org-macro">visfootnote(2,Additional details.)</span>
+- Third point.
+</code></pre>
+</div>
+
+<p>
+This ensures that the footnote appears only when the corresponding item becomes
+visible.
+</p>
+</div>
+</div>
+<div id="outline-container-org64aff7b" class="outline-4">
+<h4 id="org64aff7b">Overlay Specifications</h4>
+<div class="outline-text-4" id="text-org64aff7b">
+<p>
+Any valid Beamer overlay specification may be used:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Specification</th>
+<th scope="col" class="org-left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>1</code></td>
+<td class="org-left">Only on overlay 1</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>2</code></td>
+<td class="org-left">Only on overlay 2</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>2-</code></td>
+<td class="org-left">From overlay 2 onward</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>3-5</code></td>
+<td class="org-left">Overlays 3 through 5</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>1,3</code></td>
+<td class="org-left">Overlays 1 and 3</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+For example:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">visfootnote(3-5,Visible on overlays 3 to 5.)</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org0c2a444" class="outline-4">
+<h4 id="org0c2a444">Important</h4>
+<div class="outline-text-4" id="text-org0c2a444">
+<p>
+The macro is intended for Beamer export only.
+</p>
+
+<p>
+When exporting to non-Beamer backends, the macro expands to nothing because it
+relies on Beamer-specific overlay commands.
+</p>
+
+<p>
+The macro should be used only when a footnote must follow overlay visibility.
+For ordinary footnotes that are always visible, standard Org footnotes remain
+the preferred solution.
+</p>
+
+<p>
+&mdash;
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-color" class="outline-3">
+<h3 id="color">Color macro</h3>
+<div class="outline-text-3" id="text-color">
+<p>
+The <code>color</code> macro allows you to change the foreground color of inline text.
+</p>
+</div>
+<div id="outline-container-orgbfb3663" class="outline-4">
+<h4 id="orgbfb3663">Code</h4>
+<div class="outline-text-4" id="text-orgbfb3663">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: color (eval (if (string-prefix-p "#" $1) (format "@@html:&lt;span style=\"color: %s\"&gt;%s&lt;/span&gt;@@ @@latex:\\textcolor[HTML]{%s}{%s}@@ @@odt:&lt;text:span text:style-name=\"%s\"&gt;%s&lt;/text:span&gt;@@" $1 $2 (substring $1 1) $2 $1 $2) (format "@@html:&lt;span style=\"color: %s\"&gt;%s&lt;/span&gt;@@ @@latex:\\textcolor{%s}{%s}@@ @@odt:&lt;text:span text:style-name=\"%s\"&gt;%s&lt;/text:span&gt;@@" $1 $2 $1 $2 $1 $2)))</span>
+</code></pre>
+</div>
+
+<div class="warning" id="orgec7ab26">
+<p>
+To see the above example in action in ODT, edit your <code>styles.xml</code> file and add
+a custom style for each new color.
+</p>
+
+<p>
+See
+<a href="https://www.gnu.org/software/emacs/manual/html_node/org/Creating-one_002doff-styles.html">https://www.gnu.org/software/emacs/manual/html_node/org/Creating-one_002doff-styles.html</a>.
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-orge4f9237" class="outline-4">
+<h4 id="orge4f9237">Parameters</h4>
+<div class="outline-text-4" id="text-orge4f9237">
+<ol class="org-ol">
+<li>Color name or hexadecimal code.</li>
+<li>Text you want to color.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org37441b2" class="outline-4">
+<h4 id="org37441b2">Examples</h4>
+<div class="outline-text-4" id="text-org37441b2">
+<p>
+<span style="color: red"> This information is important.</span> 
+<span style="color: #E0E0E0"> This other isn't.</span> 
+</p>
+
+<p>
+Common color names are supported by most Org exporters (HTML, LaTeX):
+</p>
+
+<p>
+<span style="color: red"> red</span> 
+<span style="color: orange"> orange</span> 
+<span style="color: yellow"> yellow</span> 
+<span style="color: green"> green</span> 
+<span style="color: blue"> blue</span> 
+<span style="color: purple"> purple</span> 
+<span style="color: violet"> violet</span> 
+</p>
+
+<p>
+You can also use hexadecimal color codes:
+</p>
+
+<p>
+<span style="color: #FF0000"> hex red</span> 
+<span style="color: #00FF00"> hex green</span> 
+<span style="color: #0000FF"> hex blue</span> 
+</p>
+</div>
+</div>
+<div id="outline-container-org3fc1a6f" class="outline-4">
+<h4 id="org3fc1a6f">See also</h4>
+<div class="outline-text-4" id="text-org3fc1a6f">
+<ul class="org-ul">
+<li><a href="#bgcolor">bgcolor</a> macro</li>
+<li><a href="#highlight">highlight</a> macro</li>
+<li><a href="#hl">hl</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-lcolor" class="outline-3">
+<h3 id="lcolor">Lcolor macro</h3>
+<div class="outline-text-3" id="text-lcolor">
+<p>
+The <code>lcolor</code> macro is similar to <a href="#color">color</a> macro except it first converts org markup
+to latex and then applies color.
+</p>
+</div>
+<div id="outline-container-orgf131e04" class="outline-4">
+<h4 id="orgf131e04">Code</h4>
+<div class="outline-text-4" id="text-orgf131e04">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: lcolor (eval (concat "\n#+BEGIN_EXPORT latex\n {\color{" $1 (format "}{%s}}\n#+END_EXPORT\n" (org-export-string-as $2 'latex t))))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd721a93" class="outline-4">
+<h4 id="orgd721a93">Parameters</h4>
+<div class="outline-text-4" id="text-orgd721a93">
+<ol class="org-ol">
+<li>Color name</li>
+<li>Text you want to color.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgc4ebc1e" class="outline-4">
+<h4 id="orgc4ebc1e">Examples</h4>
+<div class="outline-text-4" id="text-orgc4ebc1e">
+<p>
+Common color names are supported by most Org exporters (HTML, LaTeX):
+</p>
+</div>
+</div>
+<div id="outline-container-org70cffa8" class="outline-4">
+<h4 id="org70cffa8">See also</h4>
+<div class="outline-text-4" id="text-org70cffa8">
+<ul class="org-ul">
+<li><a href="#bgcolor">bgcolor</a> macro</li>
+<li><a href="#color">color</a> macro</li>
+<li><a href="#highlight">highlight</a> macro</li>
+<li><a href="#hl">hl</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-fixme" class="outline-3">
+<h3 id="fixme">Fixme macro</h3>
+<div class="outline-text-3" id="text-fixme">
+<p>
+The <code>fixme</code> macro inserts a visible &ldquo;FIXME&rdquo; marker, with CSS available for
+customizing its appearance.
+</p>
+</div>
+<div id="outline-container-orgc2a33b9" class="outline-4">
+<h4 id="orgc2a33b9">Code</h4>
+<div class="outline-text-4" id="text-orgc2a33b9">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: fixme @@latex:\textcolor{red}{\textbf{FIXME}}@@ @@html:&lt;span class="fixme"&gt;FIXME&lt;/span&gt;@@</span>
+</code></pre>
+</div>
+
+<p>
+CSS example:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-css"><code><span class="org-css-selector">.fixme</span> {
+    <span class="org-css-property">background</span>: <span class="custom-1">#FFFF88</span> url(<span class="org-string">'../images/fixme.png'</span>) no-repeat top left;
+    <span class="org-css-property">color</span>: <span class="custom">#CC0000</span>;
+    <span class="org-css-property">display</span>: inline-block;
+    <span class="org-css-property">height</span>: 16px;
+    <span class="org-css-property">text-indent</span>: -9999px;
+    <span class="org-css-property">width</span>: 82px;
+}
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org8f1a22e" class="outline-4">
+<h4 id="org8f1a22e">Parameters</h4>
+<div class="outline-text-4" id="text-org8f1a22e">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org24d193c" class="outline-4">
+<h4 id="org24d193c">Examples</h4>
+<div class="outline-text-4" id="text-org24d193c">
+<p>
+<span class="fixme">FIXME</span> Delete this&hellip;
+</p>
+
+<p>
+Testing testing testing testing testing testing testing testing testing testing
+testing testing testing testing testing testing testing testing testing testing
+testing testing testing testing testing <span class="fixme">FIXME</span> testing testing testing
+testing testing testing testing testing testing testing testing testing testing
+testing testing testing testing testing testing testing testing testing testing
+testing testing
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-highlight" class="outline-3">
+<h3 id="highlight">Highlight macro</h3>
+<div class="outline-text-3" id="text-highlight">
+<p>
+The <code>highlight</code> macro allows you to change the background color of inline text.
+</p>
+</div>
+<div id="outline-container-orgc6efae4" class="outline-4">
+<h4 id="orgc6efae4">Code</h4>
+<div class="outline-text-4" id="text-orgc6efae4">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: highlight (eval (if (string-prefix-p "#" $1) (format "@@latex:\\colorbox[HTML]{%s}{%s}@@ @@html:&lt;span style=\"background-color: %s;\"&gt;%s&lt;/span&gt;@@" (substring $1 1) $2 $1 $2) (format "@@latex:\\colorbox{%s}{%s}@@ @@html:&lt;span style=\"background-color: %s;\"&gt;%s&lt;/span&gt;@@" $1 $2 $1 $2)))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgde15833" class="outline-4">
+<h4 id="orgde15833">Parameters</h4>
+<div class="outline-text-4" id="text-orgde15833">
+<ol class="org-ol">
+<li>Color name or hexadecimal code.</li>
+<li>Text you want to color.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org401d7a0" class="outline-4">
+<h4 id="org401d7a0">Examples</h4>
+<div class="outline-text-4" id="text-org401d7a0">
+<p>
+<span style="background-color: red;"> Highlighting text is easy in Org mode.</span>
+<span style="background-color: #E0E0E0;"> This text isn't important.</span>
+</p>
+
+<p>
+Common color names are supported by most Org exporters (HTML, LaTeX):
+</p>
+
+<p>
+<span style="background-color: red;"> red</span>
+<span style="background-color: orange;"> orange</span>
+<span style="background-color: yellow;"> yellow</span>
+<span style="background-color: green;"> green</span>
+<span style="background-color: blue;"> blue</span>
+<span style="background-color: purple;"> purple</span>
+<span style="background-color: violet;"> violet</span>
+</p>
+
+<p>
+You can also use hexadecimal color codes:
+</p>
+
+<p>
+<span style="background-color: #FF0000;"> hex red</span>
+<span style="background-color: #00FF00;"> hex green</span>
+<span style="background-color: #0000FF;"> hex blue</span>
+</p>
+</div>
+</div>
+<div id="outline-container-org2bd7123" class="outline-4">
+<h4 id="org2bd7123">See also</h4>
+<div class="outline-text-4" id="text-org2bd7123">
+<ul class="org-ul">
+<li><a href="#bgcolor">bgcolor</a> macro</li>
+<li><a href="#color">color</a> macro</li>
+<li><a href="#hl">hl</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-hl" class="outline-3">
+<h3 id="hl">Hl macro</h3>
+<div class="outline-text-3" id="text-hl">
+<p>
+The <code>hl</code> macro allows you to highlight text with a &ldquo;neon marker&rdquo; effect in both
+HTML and LaTeX exports. In LaTeX, highlighted text can wrap across lines and
+hyphenate instead of overflowing the margins.
+</p>
+</div>
+<div id="outline-container-orgc60a923" class="outline-4">
+<h4 id="orgc60a923">Code</h4>
+<div class="outline-text-4" id="text-orgc60a923">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: hl @@latex:\hl{$1}@@ @@html:&lt;span style="background-color:#FFFF00;"&gt;$1&lt;/span&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgcf2c3d1" class="outline-4">
+<h4 id="orgcf2c3d1">Requirements</h4>
+<div class="outline-text-4" id="text-orgcf2c3d1">
+<p>
+For LaTeX or PDF export, load <code>xcolor</code> and <code>soul</code> so the text is highlighted
+in yellow rather than underlined.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+LATEX_HEADER: \usepackage{xcolor}</span>
+<span class="org-org-meta-line">#+LATEX_HEADER: \usepackage{soul}</span>
+</code></pre>
+</div>
+
+<p>
+Optionally, to ensure a yellow highlight color:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+LATEX_HEADER: \sethlcolor{yellow}</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org66c6332" class="outline-4">
+<h4 id="org66c6332">Parameters</h4>
+<div class="outline-text-4" id="text-org66c6332">
+<ol class="org-ol">
+<li>The text to highlight. Escape commas as <code>\,</code> so Org treats the text as a
+single macro argument.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org190cebb" class="outline-4">
+<h4 id="org190cebb">Examples</h4>
+<div class="outline-text-4" id="text-org190cebb">
+<p>
+<span style="background-color:#FFFF00;">This information is important.</span>
+</p>
+
+<p>
+<span style="background-color:#FFFF00;">This longer highlighted sentence can wrap across lines, keeping all of the text readable within the page margins.</span>
+</p>
+</div>
+</div>
+<div id="outline-container-orgb19a095" class="outline-4">
+<h4 id="orgb19a095">See also</h4>
+<div class="outline-text-4" id="text-orgb19a095">
+<ul class="org-ul">
+<li><a href="#bgcolor">bgcolor</a> macro</li>
+<li><a href="#color">color</a> macro</li>
+<li><a href="#highlight">highlight</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-loremipsum" class="outline-3">
+<h3 id="loremipsum">LoremIpsum macro</h3>
+<div class="outline-text-3" id="text-loremipsum">
+<p>
+The <code>loremipsum</code> macro displays one paragraph of meaningless text that you can
+use for demonstration purposes of visual elements such as font, typography or
+layout.
+</p>
+</div>
+<div id="outline-container-org8a60f09" class="outline-4">
+<h4 id="org8a60f09">Code</h4>
+<div class="outline-text-4" id="text-org8a60f09">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: loremipsum Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orged073ac" class="outline-4">
+<h4 id="orged073ac">Parameters</h4>
+<div class="outline-text-4" id="text-orged073ac">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org58afc6c" class="outline-4">
+<h4 id="org58afc6c">Examples</h4>
+<div class="outline-text-4" id="text-org58afc6c">
+<p>
+This is a basic example of the <code>Loremipsum</code> text:
+</p>
+
+<p>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-newline" class="outline-3">
+<h3 id="newline">Newline macro</h3>
+<div class="outline-text-3" id="text-newline">
+<p>
+<code>\\</code> in headlines doesn&rsquo;t cause a line break, but gets exported in LaTeX to
+<code>$\backslash$</code>.
+</p>
+
+<p>
+You have to put it in a macro.
+</p>
+</div>
+<div id="outline-container-orgc7e1792" class="outline-4">
+<h4 id="orgc7e1792">Code</h4>
+<div class="outline-text-4" id="text-orgc7e1792">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: newline @@latex:\hspace{0pt}\\@@ @@html:&lt;br&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgdebffe1" class="outline-4">
+<h4 id="orgdebffe1">Parameters</h4>
+<div class="outline-text-4" id="text-orgdebffe1">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-orge4800be" class="outline-4">
+<h4 id="orge4800be">Examples</h4>
+<div class="outline-text-4" id="text-orge4800be">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-document-info-keyword">#+TITLE:</span> <span class="org-org-document-title">Foo newline bar</span>
+</code></pre>
+</div>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-redact" class="outline-3">
+<h3 id="redact">Redact macro</h3>
+<div class="outline-text-3" id="text-redact">
+<p>
+The <code>redact</code> macro conceals inline text in HTML export by applying a black
+foreground and background color, making the text appear as a black box.
+</p>
+</div>
+<div id="outline-container-org800f780" class="outline-4">
+<h4 id="org800f780">Code</h4>
+<div class="outline-text-4" id="text-org800f780">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: redact @@latex:\colorbox{black}{\textcolor{black}{$1}}@@ @@html:&lt;span class="redact" style="color:black; background-color:black;"&gt;$1&lt;/span&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd7ce004" class="outline-4">
+<h4 id="orgd7ce004">Parameters</h4>
+<div class="outline-text-4" id="text-orgd7ce004">
+<ol class="org-ol">
+<li>Text to conceal.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org462b544" class="outline-4">
+<h4 id="org462b544">Examples</h4>
+<div class="outline-text-4" id="text-org462b544">
+<p>
+To <span class="redact" style="color:black; background-color:black;">redact</span> or not to <span class="redact" style="color:black; background-color:black;">redact</span> that is the question.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-kbd" class="outline-3">
+<h3 id="kbd">Kbd macro</h3>
+<div class="outline-text-3" id="text-kbd">
+<p>
+The <code>kbd</code> macro formats an inline command, keyboard shortcut, or shell fragment.
+</p>
+
+<p>
+It provides a consistent rendering across LaTeX/PDF and HTML exports.
+</p>
+</div>
+<div id="outline-container-org5d1b6e9" class="outline-4">
+<h4 id="org5d1b6e9">Code</h4>
+<div class="outline-text-4" id="text-org5d1b6e9">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+HTML_HEAD: &lt;style&gt;</span>
+<span class="org-org-meta-line">#+HTML_HEAD: kbd.kbd {background:#eee;border:none;padding:0 .25em}</span>
+<span class="org-org-meta-line">#+HTML_HEAD: &lt;/style&gt;</span>
+<span class="org-org-meta-line">#+MACRO: kbd @@latex:\lightcommandbox{$1}@@ @@html:&lt;kbd class="kbd"&gt;$1&lt;/kbd&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org27a65ae" class="outline-4">
+<h4 id="org27a65ae">Requirements</h4>
+<div class="outline-text-4" id="text-org27a65ae">
+<p>
+For LaTeX or PDF export, the <code>latex-listings.setup</code> setup file must be loaded, as
+it defines the <code>\lightcommandbox</code> command and its required dependencies.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+SETUPFILE: ~/org/setup/latex-listings.setup</span>
+</code></pre>
+</div>
+
+<p>
+When exporting Beamer presentations, frames containing <code>kbd</code> or <code>ikbd</code> macros
+must be marked as <code>fragile</code> because the underlying implementation relies on
+<code>\lstinline</code>.
+</p>
+
+<p>
+A convenient way is to enable fragile frames globally in the document:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+BIND: org-beamer-frame-default-options "fragile"</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org7e1d774" class="outline-4">
+<h4 id="org7e1d774">Parameters</h4>
+<div class="outline-text-4" id="text-org7e1d774">
+<ol class="org-ol">
+<li>Text to display.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org345fc6f" class="outline-4">
+<h4 id="org345fc6f">Examples</h4>
+<div class="outline-text-4" id="text-org345fc6f">
+<div class="org-src-container">
+<pre class="src src-org"><code>Press <span class="org-org-macro">kbd(C-x C-s)</span> to save the buffer.
+Use <span class="org-org-macro">kbd(git status)</span> to display the repository status.
+</code></pre>
+</div>
+
+<p>
+LaTeX export:
+</p>
+
+<ul class="org-ul">
+<li>Renders the text using <code>\lightcommandbox{...}</code> (see <code>tcolorbox</code>)</li>
+</ul>
+
+<p>
+HTML export:
+</p>
+
+<ul class="org-ul">
+<li>Renders <code>&lt;kbd&gt;...&lt;/kbd&gt;</code></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org60558f0" class="outline-4">
+<h4 id="org60558f0">See also</h4>
+<div class="outline-text-4" id="text-org60558f0">
+<ul class="org-ul">
+<li><a href="#ikbd">ikbd</a> macro</li>
+<li><a href="#idx">idx</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-ikbd" class="outline-3">
+<h3 id="ikbd">Ikbd macro</h3>
+<div class="outline-text-3" id="text-ikbd">
+<p>
+The <code>ikbd</code> macro formats an inline command, keyboard shortcut, or shell fragment
+and simultaneously creates an index entry when exporting to LaTeX.
+</p>
+
+<p>
+It provides a unified syntax for documenting commands across LaTeX/PDF and HTML
+backends.
+</p>
+
+<p>
+In LaTeX, it combines <code>\index</code> and <code>\commandbox</code>.
+</p>
+
+<p>
+In HTML, it renders the content using the <code>&lt;kbd&gt;</code> element.
+</p>
+</div>
+<div id="outline-container-org228662a" class="outline-4">
+<h4 id="org228662a">Code</h4>
+<div class="outline-text-4" id="text-org228662a">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+HTML_HEAD: &lt;style&gt;</span>
+<span class="org-org-meta-line">#+HTML_HEAD: kbd.ikbd {background:#e8f1ff;border:1px solid #4f6fb3;padding:0 .25em}</span>
+<span class="org-org-meta-line">#+HTML_HEAD: &lt;/style&gt;</span>
+<span class="org-org-meta-line">#+MACRO: ikbd @@latex:\index{$1}\commandbox[$2]{$1}@@ @@html:&lt;kbd class="ikbd"&gt;$1&lt;/kbd&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org1a8abaa" class="outline-4">
+<h4 id="org1a8abaa">Requirements</h4>
+<div class="outline-text-4" id="text-org1a8abaa">
+<p>
+For LaTeX or PDF export, the <code>latex-listings.setup</code> setup file must be loaded, as
+it defines the <code>\commandbox</code> command and its required dependencies.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+SETUPFILE: ~/org/setup/latex-listings.setup</span>
+</code></pre>
+</div>
+
+<p>
+When exporting Beamer presentations, frames containing <code>ikbd</code> or <code>kbd</code> macros
+must be marked as <code>fragile</code> because the underlying implementation relies on
+<code>\lstinline</code>.
+</p>
+
+<p>
+A convenient way is to enable fragile frames globally in the document:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+BIND: org-beamer-frame-default-options "fragile"</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org0d2d901" class="outline-4">
+<h4 id="org0d2d901">Parameters</h4>
+<div class="outline-text-4" id="text-org0d2d901">
+<ol class="org-ol">
+<li>Text to display and index.</li>
+
+<li><p>
+Optional LaTeX options passed directly to <code>\commandbox</code>.
+</p>
+
+<p>
+This parameter is ignored for HTML export.
+</p>
+
+<p>
+It is primarily intended to customize the underlying <code>listings</code>
+configuration for a specific command, for example when additional
+characters must be treated as part of an identifier.
+</p></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org6133eda" class="outline-4">
+<h4 id="org6133eda">Examples</h4>
+<div class="outline-text-4" id="text-org6133eda">
+<div class="org-src-container">
+<pre class="src src-org"><code>Press <span class="org-org-macro">ikbd(C-c a a)</span> to launch the agenda.
+
+Use <span class="org-org-macro">ikbd(git status)</span> to display the repository status.
+
+Search aliases with <span class="org-org-macro">ikbd(grep-aliases,alsoletter={-})</span>.
+</code></pre>
+</div>
+
+<p>
+LaTeX export:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code>Press <span class="org-font-latex-sedate"><span class="org-keyword">\index</span></span>{<span class="org-constant">C-c a a</span>}<span class="org-font-latex-sedate">\commandbox</span>[]{C-c a a} to launch the agenda.
+
+Use <span class="org-font-latex-sedate"><span class="org-keyword">\index</span></span>{<span class="org-constant">git status</span>}<span class="org-font-latex-sedate">\commandbox</span>[]{git status} to display the repository status.
+
+Search aliases with
+<span class="org-font-latex-sedate"><span class="org-keyword">\index</span></span>{<span class="org-constant">grep-aliases</span>}<span class="org-font-latex-sedate">\commandbox</span>[alsoletter={-}]{grep-aliases}.
+</code></pre>
+</div>
+
+<p>
+HTML export:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-html"><code>Press &lt;<span class="org-function-name">kbd</span> <span class="org-variable-name">class</span>=<span class="org-string">"ikbd"</span>&gt;C-c a a&lt;/<span class="org-function-name">kbd</span>&gt; to launch the agenda.
+
+Use &lt;<span class="org-function-name">kbd</span> <span class="org-variable-name">class</span>=<span class="org-string">"ikbd"</span>&gt;git status&lt;/<span class="org-function-name">kbd</span>&gt; to display the repository status.
+
+Search aliases with &lt;<span class="org-function-name">kbd</span> <span class="org-variable-name">class</span>=<span class="org-string">"ikbd"</span>&gt;grep-aliases&lt;/<span class="org-function-name">kbd</span>&gt;.
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org34dbc06" class="outline-4">
+<h4 id="org34dbc06">Remarks</h4>
+<div class="outline-text-4" id="text-org34dbc06">
+<p>
+The second parameter is LaTeX-specific and is ignored when exporting to HTML.
+</p>
+
+<p>
+When omitted, the macro emits <code>\commandbox[]...</code>, which behaves the same as
+<code>\commandbox...</code> because the optional argument is empty.
+</p>
+</div>
+</div>
+<div id="outline-container-org5283809" class="outline-4">
+<h4 id="org5283809">See also</h4>
+<div class="outline-text-4" id="text-org5283809">
+<ul class="org-ul">
+<li><a href="#kbd">kbd</a> macro</li>
+<li><a href="#idx">idx</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-idx" class="outline-3">
+<h3 id="idx">Idx macro</h3>
+<div class="outline-text-3" id="text-idx">
+<p>
+The <code>idx</code> macro creates an index entry when exporting to LaTeX.
+</p>
+
+<p>
+It is intended for situations where a term, key, or key sequence should be added
+to the document index <b>without producing any visible output</b>.
+</p>
+
+<p>
+The macro is evaluated <b>only for LaTeX export</b> and produces no output for other
+backends, including HTML.
+</p>
+</div>
+<div id="outline-container-orge9c1b9d" class="outline-4">
+<h4 id="orge9c1b9d">Code</h4>
+<div class="outline-text-4" id="text-orge9c1b9d">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: idx @@latex:\index{$1}@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org277363e" class="outline-4">
+<h4 id="org277363e">Parameters</h4>
+<div class="outline-text-4" id="text-org277363e">
+<ol class="org-ol">
+<li>Term to add to the index.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org1e37428" class="outline-4">
+<h4 id="org1e37428">See also</h4>
+<div class="outline-text-4" id="text-org1e37428">
+<ul class="org-ul">
+<li><a href="#kbd">kbd</a> macro</li>
+<li><a href="#ikbd">ikbd</a> macro</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-sup" class="outline-3">
+<h3 id="sup">Sup macro</h3>
+<div class="outline-text-3" id="text-sup">
+<p>
+The <code>sup</code> macro produces a superscript while preventing unwanted ligatures or
+spacing issues in LaTeX by inserting a zero-width non-joiner before the
+superscript.
+</p>
+
+<p>
+It is mainly intended for LaTeX-derived backends and is useful for footnote
+markers, ordinal indicators, or mathematical-style annotations in running text.
+</p>
+</div>
+<div id="outline-container-orgf0ab673" class="outline-4">
+<h4 id="orgf0ab673">Code</h4>
+<div class="outline-text-4" id="text-orgf0ab673">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: sup \zwnj^{$1}</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfee23b9" class="outline-4">
+<h4 id="orgfee23b9">Parameters</h4>
+<div class="outline-text-4" id="text-orgfee23b9">
+<ol class="org-ol">
+<li>Text to be rendered as superscript.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgff2c1a0" class="outline-4">
+<h4 id="orgff2c1a0">Examples</h4>
+<div class="outline-text-4" id="text-orgff2c1a0">
+<div class="org-src-container">
+<pre class="src src-org"><code>E = mc<span class="org-org-macro">sup(2)</span>
+</code></pre>
+</div>
+
+<p>
+LaTeX export:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code>E = mc<span class="org-font-latex-sedate">\zwnj</span>^{2}
+</code></pre>
+</div>
+
+<p>
+The zero-width non-joiner prevents TeX from incorrectly joining the superscript
+with the preceding glyph.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org7982d0e" class="outline-2">
+<h2 id="org7982d0e">Advanced</h2>
+<div class="outline-text-2" id="text-org7982d0e">
+</div>
+<div id="outline-container-dvipng-when-odt" class="outline-3">
+<h3 id="dvipng-when-odt">Dvipng-when-odt macro</h3>
+<div class="outline-text-3" id="text-dvipng-when-odt">
+</div>
+<div id="outline-container-org0a50959" class="outline-4">
+<h4 id="org0a50959">Code</h4>
+<div class="outline-text-4" id="text-org0a50959">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: dvipng-when-odt (eval (if (org-export-derived-backend-p org-export-current-backend 'odt) "#+OPTIONS: tex:dvipng" ""))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org07ab623" class="outline-4">
+<h4 id="org07ab623">Parameters</h4>
+</div>
+
+<div id="outline-container-orgdc4a021" class="outline-4">
+<h4 id="orgdc4a021">Examples</h4>
+<div class="outline-text-4" id="text-orgdc4a021">
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-if-latex-else" class="outline-3">
+<h3 id="if-latex-else">If-latex-else macro</h3>
+<div class="outline-text-3" id="text-if-latex-else">
+<p>
+The <code>if-latex-else</code> macro conditionally expands its content depending on whether
+the current export backend is derived from LaTeX.
+</p>
+
+<p>
+It allows writing backend-specific content inline, without duplicating sections
+or using export blocks.
+</p>
+</div>
+<div id="outline-container-orgc31aded" class="outline-4">
+<h4 id="orgc31aded">Code</h4>
+<div class="outline-text-4" id="text-orgc31aded">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: if-latex-else (eval (if (org-export-derived-backend-p org-export-current-backend 'latex) "$1" "$2"))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org3084b05" class="outline-4">
+<h4 id="org3084b05">Parameters</h4>
+<div class="outline-text-4" id="text-org3084b05">
+<ol class="org-ol">
+<li>Code expanded when exporting to a LaTeX-derived backend (LaTeX, Beamer, etc.).</li>
+<li>Code expanded when exporting to any other backend.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org3c678d3" class="outline-4">
+<h4 id="org3c678d3">Examples</h4>
+<div class="outline-text-4" id="text-org3c678d3">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">if-latex-else(LaTeX stuff,other stuff)</span>
+</code></pre>
+</div>
+
+<p>
+When exporting to LaTeX or Beamer, this expands to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code>LaTeX stuff
+</code></pre>
+</div>
+
+<p>
+When exporting to another backend, it expands to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>other stuff
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org28e9109" class="outline-4">
+<h4 id="org28e9109">See also</h4>
+<div class="outline-text-4" id="text-org28e9109">
+<p>
+<a href="#if-html-else">if-html-else</a> macro
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-if-html-else" class="outline-3">
+<h3 id="if-html-else">If-html-else macro</h3>
+<div class="outline-text-3" id="text-if-html-else">
+<p>
+The <code>if-html-else</code> macro conditionally expands its content depending on whether
+the current export backend is derived from HTML.
+</p>
+
+<p>
+It allows writing backend-specific content inline, without duplicating sections
+or using export blocks.
+</p>
+</div>
+<div id="outline-container-org76dafae" class="outline-4">
+<h4 id="org76dafae">Code</h4>
+<div class="outline-text-4" id="text-org76dafae">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: if-html-else (eval (if (org-export-derived-backend-p org-export-current-backend 'html) "$1" "$2"))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org7bb4ced" class="outline-4">
+<h4 id="org7bb4ced">Parameters</h4>
+<div class="outline-text-4" id="text-org7bb4ced">
+<ol class="org-ol">
+<li>Code expanded when exporting to an HTML-derived backend.</li>
+<li>Code expanded when exporting to any other backend.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org0bbd5f3" class="outline-4">
+<h4 id="org0bbd5f3">Examples</h4>
+<div class="outline-text-4" id="text-org0bbd5f3">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">if-html-else(HTML stuff,other stuff)</span>
+</code></pre>
+</div>
+
+<p>
+When exporting to HTML, this expands to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-html"><code>HTML stuff
+</code></pre>
+</div>
+
+<p>
+When exporting to another backend, it expands to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>other stuff
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org3948162" class="outline-4">
+<h4 id="org3948162">See also</h4>
+<div class="outline-text-4" id="text-org3948162">
+<p>
+<a href="#if-latex-else">if-latex-else</a> macro
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-raw-latex" class="outline-3">
+<h3 id="raw-latex">Raw-latex macro</h3>
+<div class="outline-text-3" id="text-raw-latex">
+<p>
+The <code>raw-latex</code> macro inserts raw LaTeX code when exporting to a LaTeX-derived
+backend (LaTeX, Beamer, etc.).
+</p>
+
+<p>
+It has no effect for non-LaTeX backends.
+</p>
+</div>
+<div id="outline-container-orgd8d058c" class="outline-4">
+<h4 id="orgd8d058c">Code</h4>
+<div class="outline-text-4" id="text-orgd8d058c">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: raw-latex @@latex:$1@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgcf4565a" class="outline-4">
+<h4 id="orgcf4565a">Parameters</h4>
+<div class="outline-text-4" id="text-orgcf4565a">
+<ol class="org-ol">
+<li>Raw LaTeX code to be passed verbatim to the LaTeX exporter.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org2df2efe" class="outline-4">
+<h4 id="org2df2efe">Examples</h4>
+<div class="outline-text-4" id="text-org2df2efe">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">raw-latex(</span><span class="org-org-macro"><span class="org-org-latex-and-related">\textbf{</span></span><span class="org-org-macro">LaTeX only})</span>
+</code></pre>
+</div>
+
+<p>
+When exporting to LaTeX or Beamer, this expands to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code><span class="org-font-latex-sedate"><span class="org-keyword">\textbf</span></span>{<span class="org-font-latex-bold">LaTeX only</span>}
+</code></pre>
+</div>
+
+<p>
+For non-LaTeX backends, the macro expands to nothing.
+</p>
+</div>
+</div>
+<div id="outline-container-org41dea44" class="outline-4">
+<h4 id="org41dea44">See also</h4>
+<div class="outline-text-4" id="text-org41dea44">
+<p>
+<a href="#raw-html">raw-html</a> macro
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-raw-html" class="outline-3">
+<h3 id="raw-html">Raw-html macro</h3>
+<div class="outline-text-3" id="text-raw-html">
+<p>
+The <code>raw-html</code> macro inserts raw HTML code when exporting to an HTML-derived
+backend.
+</p>
+
+<p>
+It has no effect for non-HTML backends.
+</p>
+</div>
+<div id="outline-container-orgc914534" class="outline-4">
+<h4 id="orgc914534">Code</h4>
+<div class="outline-text-4" id="text-orgc914534">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: raw-html @@html:$1@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2c0f69a" class="outline-4">
+<h4 id="org2c0f69a">Parameters</h4>
+<div class="outline-text-4" id="text-org2c0f69a">
+<ol class="org-ol">
+<li>Raw HTML code to be passed verbatim to the HTML exporter.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orga7303ea" class="outline-4">
+<h4 id="orga7303ea">Examples</h4>
+<div class="outline-text-4" id="text-orga7303ea">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">raw-html(&lt;span class="note"&gt;HTML only&lt;/span&gt;)</span>
+</code></pre>
+</div>
+
+<p>
+When exporting to HTML, this expands to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-html"><code>&lt;<span class="org-function-name">span</span> <span class="org-variable-name">class</span>=<span class="org-string">"note"</span>&gt;HTML only&lt;/<span class="org-function-name">span</span>&gt;
+</code></pre>
+</div>
+
+<p>
+For non-HTML backends, the macro expands to nothing.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc6800e3" class="outline-4">
+<h4 id="orgc6800e3">See also</h4>
+<div class="outline-text-4" id="text-orgc6800e3">
+<p>
+<a href="#raw-latex">raw-latex</a> macro
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-pause" class="outline-3">
+<h3 id="pause">pause (Beamer overlay) macros</h3>
+<div class="outline-text-3" id="text-pause">
+<p>
+The <code>pause</code> and <code>pausestar</code> macros provide shortcuts for inserting inline Beamer
+overlay pauses in slides exported with ox-beamer.
+</p>
+
+<p>
+They wrap Beamer&rsquo;s <code>\pause</code> and <code>\pause*</code> commands using Org&rsquo;s backend-specific
+inline export syntax.
+</p>
+
+<p>
+These macros simplify the writing of slides where sentences, paragraphs,
+examples, or other content should appear progressively, without using lists,
+blocks, or explicit overlay specifications.
+</p>
+</div>
+<div id="outline-container-orgb43f273" class="outline-4">
+<h4 id="orgb43f273">Code</h4>
+<div class="outline-text-4" id="text-orgb43f273">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: pause @@beamer:\pause{}@@</span>
+<span class="org-org-meta-line">#+MACRO: pausestar @@beamer:\pause*{}@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org773e5c3" class="outline-4">
+<h4 id="org773e5c3">Parameters</h4>
+<div class="outline-text-4" id="text-org773e5c3">
+<p>
+Neither macro accepts parameters.
+</p>
+
+<p>
+Each macro performs a direct textual substitution during export to the Beamer
+backend.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc7e8bf5" class="outline-4">
+<h4 id="orgc7e8bf5">Examples</h4>
+<div class="outline-text-4" id="text-orgc7e8bf5">
+<div class="org-src-container">
+<pre class="src src-org"><code>First sentence. <span class="org-org-macro">pause</span>
+Second sentence. <span class="org-org-macro">pause</span>
+Third sentence.
+</code></pre>
+</div>
+
+<p>
+Exports to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code>First sentence. <span class="org-font-latex-sedate">\pause</span>
+Second sentence. <span class="org-font-latex-sedate">\pause</span>
+Third sentence.
+</code></pre>
+</div>
+
+<p>
+Similarly:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>First sentence. <span class="org-org-macro">pausestar</span>
+Second sentence.
+</code></pre>
+</div>
+
+<p>
+exports to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-latex"><code>First sentence. <span class="org-font-latex-sedate">\pause</span>*
+Second sentence.
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2d9f9c1" class="outline-4">
+<h4 id="org2d9f9c1">Difference between <code>pause</code> and <code>pausestar</code></h4>
+<div class="outline-text-4" id="text-org2d9f9c1">
+<ul class="org-ul">
+<li><code>{{{pause}}}</code> expands to <code>\pause</code>.</li>
+<li><code>{{{pausestar}}}</code> expands to <code>\pause*</code>.</li>
+</ul>
+
+<p>
+The starred form is provided by Beamer and behaves differently from <code>\pause</code> in
+some overlay situations. Refer to the Beamer User Guide for the precise
+semantics and overlay interaction rules.
+</p>
+</div>
+</div>
+<div id="outline-container-org974e2a6" class="outline-4">
+<h4 id="org974e2a6">Important</h4>
+<div class="outline-text-4" id="text-org974e2a6">
+<p>
+The Beamer <code>\pause</code> and <code>\pause*</code> commands should not be used together with frames
+configured with:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-special-keyword">:BEAMER_opt:</span> <span class="org-org-property-value">allowframebreaks</span>
+</code></pre>
+</div>
+
+<p>
+The <code>allowframebreaks</code> option automatically splits long frames across multiple
+slides and does not interact reliably with Beamer overlays. When combined with
+overlay commands, only part of the frame content may be displayed or exported as
+expected.
+</p>
+
+<p>
+Choose one of the following approaches:
+</p>
+
+<ul class="org-ul">
+<li>Use <code>allowframebreaks</code> for long static content that must be split automatically
+across several slides.</li>
+
+<li>Use <code>{{{pause}}}</code>, <code>{{{pausestar}}}</code>, overlay specifications such as <code>&lt;+-&gt;</code>, or
+explicit Beamer overlay commands when progressive disclosure is required.</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-style" class="outline-3">
+<h3 id="style">Style macro</h3>
+<div class="outline-text-3" id="text-style">
+<p>
+The <code>style</code> macro allows importing an external CSS style sheet into an HTML
+export.
+</p>
+
+<p>
+It expands to an <code>#+HTML_HEAD_EXTRA</code> directive and therefore applies only to
+HTML-derived backends.
+</p>
+</div>
+<div id="outline-container-orgc96804a" class="outline-4">
+<h4 id="orgc96804a">Code</h4>
+<div class="outline-text-4" id="text-orgc96804a">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: style (eval (concat "#+HTML_HEAD_EXTRA: &lt;link type=\"text/css\" rel=\"stylesheet\" href=\"" "$1" "\" media=\"all\"&gt;"))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org3365d37" class="outline-4">
+<h4 id="org3365d37">Parameters</h4>
+<div class="outline-text-4" id="text-org3365d37">
+<ol class="org-ol">
+<li>URL of the external CSS style sheet.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orge064d9b" class="outline-4">
+<h4 id="orge064d9b">Examples</h4>
+<div class="outline-text-4" id="text-orge064d9b">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-macro">style(</span><span class="org-org-link"><span class="org-org-macro"><a href="http://whatever.com/mystyle.css">http://whatever.com/mystyle.cs</a><a href="http://whatever.com/mystyle.css">s</a></span></span><span class="org-org-macro">)</span>
+</code></pre>
+</div>
+
+<p>
+This expands during export to:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+HTML_HEAD_EXTRA: &lt;link type="text/css" rel="stylesheet" href="<a href="http://whatever.com/mystyle.css">http://whatever.com/mystyle.css</a>" media="all"&gt;</span>
+</code></pre>
+</div>
+
+<p>
+The referenced style sheet is then loaded by the generated HTML page.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org854aa68" class="outline-2">
+<h2 id="org854aa68">Generic</h2>
+<div class="outline-text-2" id="text-org854aa68">
+</div>
+<div id="outline-container-image" class="outline-3">
+<h3 id="image">Image macro</h3>
+<div class="outline-text-3" id="text-image">
+<p>
+The <code>image</code> macro displays an image.
+</p>
+</div>
+<div id="outline-container-orgdcd4046" class="outline-4">
+<h4 id="orgdcd4046">Code</h4>
+<div class="outline-text-4" id="text-orgdcd4046">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: image \includegraphics{$1}</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org0376420" class="outline-4">
+<h4 id="org0376420">Parameters</h4>
+<div class="outline-text-4" id="text-org0376420">
+<ol class="org-ol">
+<li>Path to image file.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org9ed36ac" class="outline-4">
+<h4 id="org9ed36ac">Examples</h4>
+<div class="outline-text-4" id="text-org9ed36ac">
+<p>
+\includegraphics{images/fixme.png}
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">\includegraphics{images/fixme.png}</td>
+<td class="org-left">\includegraphics{images/fixme.png}</td>
+</tr>
+
+<tr>
+<td class="org-left">\includegraphics{images/fixme.png}</td>
+<td class="org-left">\includegraphics{images/fixme.png}</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-version-history" class="outline-3">
+<h3 id="version-history">Version-history macro</h3>
+<div class="outline-text-3" id="text-version-history">
+<p>
+The <code>version-history</code> macro inserts the history of (the last 5) updates made to
+a document: version number, date, author and comment.
+</p>
+
+<p>
+XXX + link to View Changes?
+</p>
+</div>
+<div id="outline-container-org8b978ec" class="outline-4">
+<h4 id="org8b978ec">Code</h4>
+<div class="outline-text-4" id="text-org8b978ec">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+name: version-history</span>
+<span class="org-org-block-begin-line">#+begin_src shell :exports none :results silent :colnames '(Version Date Author Comment)
+</span><span class="org-org-block">git log --pretty=format:</span><span class="org-org-block"><span class="org-string">"%h%x09%ad%x09%an%x09%s"</span></span><span class="org-org-block"> --date=short | head -n 5
+</span><span class="org-org-block-end-line">#+end_src
+</span>
+<span class="org-org-meta-line">#+MACRO: version-history call_version-history[:eval yes]()[:eval yes :results table :colnames '(Version Date Author Comment)]</span>
+</code></pre>
+</div>
+
+<div class="tip" id="org7a95863">
+<p>
+We chose an inline Babel call so that the macro can be used in a paragraph.
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-orgec68430" class="outline-4">
+<h4 id="orgec68430">Parameters</h4>
+<div class="outline-text-4" id="text-orgec68430">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org4528354" class="outline-4">
+<h4 id="org4528354">Remarks</h4>
+<div class="outline-text-4" id="text-org4528354">
+<p>
+This only will work with <b>Git repositories</b>.
+</p>
+
+<p>
+Note also this requires <code>org-babel</code> with <code>shell</code> enabled and <code>:eval yes</code> allowed in
+the document.
+</p>
+</div>
+</div>
+<div id="outline-container-org6773908" class="outline-4">
+<h4 id="org6773908">Examples</h4>
+<div class="outline-text-4" id="text-org6773908">
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-git-version" class="outline-3">
+<h3 id="git-version">Git-version macro</h3>
+<div class="outline-text-3" id="text-git-version">
+<p>
+The <code>git-version</code> macro returns the Git version for the repository containing the
+exported file. It uses the nearest tag when one is available, otherwise it
+returns the abbreviated commit ID. A dirty working tree is marked with <code>-dirty</code>.
+</p>
+
+<p>
+If the file is not inside a Git repository, or Git cannot provide a version, the
+macro returns <code>unknown</code>.
+</p>
+</div>
+<div id="outline-container-org609b843" class="outline-4">
+<h4 id="org609b843">Code</h4>
+<div class="outline-text-4" id="text-org609b843">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: git-version (eval (let* ((file (or (and (boundp 'org-export-current-file) org-export-current-file) (buffer-file-name))) (directory (file-name-directory (or file default-directory))) (root (and directory (locate-dominating-file directory ".git")))) (if root (with-temp-buffer (if (= 0 (call-process "git" nil t nil "-C" (expand-file-name root) "describe" "--tags" "--always" "--dirty")) (replace-regexp-in-string "[\n\r]+\\'" "" (buffer-string)) "unknown")) "unknown")))</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2437617" class="outline-4">
+<h4 id="org2437617">Parameters</h4>
+<div class="outline-text-4" id="text-org2437617">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-orgbb84acb" class="outline-4">
+<h4 id="orgbb84acb">Examples</h4>
+<div class="outline-text-4" id="text-orgbb84acb">
+<p>
+This document was generated from Git version f215b26-dirty.
+</p>
+</div>
+</div>
+<div id="outline-container-org919a0e8" class="outline-4">
+<h4 id="org919a0e8">Requirements</h4>
+<div class="outline-text-4" id="text-org919a0e8">
+<p>
+Git must be installed and available on <code>PATH</code>. Macro evaluation must be enabled
+when exporting the document.
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf3b42c7" class="outline-2">
+<h2 id="orgf3b42c7">Layout</h2>
+<div class="outline-text-2" id="text-orgf3b42c7">
+</div>
+<div id="outline-container-vspace" class="outline-3">
+<h3 id="vspace">Vspace macro</h3>
+<div class="outline-text-3" id="text-vspace">
+<p>
+The <code>vspace</code> macro adds a fixed vertical gap to your Org document when exporting.
+</p>
+</div>
+<div id="outline-container-orgcab744d" class="outline-4">
+<h4 id="orgcab744d">Code</h4>
+<div class="outline-text-4" id="text-orgcab744d">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: vspace @@latex:\vspace{10pt}@@ @@html:&lt;div style="margin-bottom: 10pt;"&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfad54f6" class="outline-4">
+<h4 id="orgfad54f6">Parameters</h4>
+<div class="outline-text-4" id="text-orgfad54f6">
+<p>
+None. The 10 pt value is baked into the macro definition.
+</p>
+</div>
+</div>
+<div id="outline-container-orgd82782a" class="outline-4">
+<h4 id="orgd82782a">Examples</h4>
+<div class="outline-text-4" id="text-orgd82782a">
+<p>
+Insert space between paragraphs:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>First paragraph.
+
+<span class="org-org-macro">vspace</span>
+
+Second paragraph.
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org4e46f5d" class="outline-4">
+<h4 id="org4e46f5d">Customization</h4>
+<div class="outline-text-4" id="text-org4e46f5d">
+<p>
+To change the gap, redefine the macro in your setup:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: vspace @@latex:\vspace{20pt}@@ @@html:&lt;div style="margin-bottom: 20pt;"&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-vsp" class="outline-3">
+<h3 id="vsp">Vsp macro</h3>
+<div class="outline-text-3" id="text-vsp">
+<p>
+The <code>vsp</code> macro inserts vertical space in Org-mode exports (LaTeX and HTML). It
+takes one optional parameter &ndash; the amount of space to insert.
+</p>
+</div>
+<div id="outline-container-org08037d2" class="outline-4">
+<h4 id="org08037d2">Code</h4>
+<div class="outline-text-4" id="text-org08037d2">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: vsp @@latex:\vspace{$1}@@ @@html:&lt;div style="margin-bottom: $1;"&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orge436862" class="outline-4">
+<h4 id="orge436862">Parameters</h4>
+<div class="outline-text-4" id="text-orge436862">
+<p>
+<code>$1</code>: any valid TeX/CSS length (e.g. <code>10pt</code>, <code>1em</code>, <code>2cm</code>, <code>15px</code>).
+</p>
+</div>
+</div>
+<div id="outline-container-org4540907" class="outline-4">
+<h4 id="org4540907">Examples</h4>
+<div class="outline-text-4" id="text-org4540907">
+<p>
+Insert space between paragraphs:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>First paragraph.
+
+<span class="org-org-macro">vsp(20pt)</span>
+
+Second paragraph appears after 20 pt of extra space.
+
+<span class="org-org-macro">vsp(1.5em)</span>
+</code></pre>
+</div>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-collapse" class="outline-3">
+<h3 id="collapse">Collapse macro</h3>
+<div class="outline-text-3" id="text-collapse">
+<p>
+The <code>collapse</code> macro inserts of collapsed block of text.
+</p>
+</div>
+<div id="outline-container-orgf4270e4" class="outline-4">
+<h4 id="orgf4270e4">Code</h4>
+<div class="outline-text-4" id="text-orgf4270e4">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: begin_collapse @@latex:\par\noindent\textbf{$1}\par@@ @@html:&lt;details&gt;&lt;summary&gt;$1&lt;/summary&gt;@@</span>
+<span class="org-org-meta-line">#+MACRO: end_collapse @@latex:\par@@ @@html:&lt;/details&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org4d4cb8d" class="outline-4">
+<h4 id="org4d4cb8d">Parameters</h4>
+<div class="outline-text-4" id="text-org4d4cb8d">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org81879d1" class="outline-4">
+<h4 id="org81879d1">Examples</h4>
+<div class="outline-text-4" id="text-org81879d1">
+<p>
+<details><summary>View details...</summary>
+This is a block of text that is collapsed by default.
+It can be expanded by clicking a link.
+</details>
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-info" class="outline-3">
+<h3 id="info">Info macro</h3>
+<div class="outline-text-3" id="text-info">
+<p>
+The <code>info</code> macro is useful for including helpful information.
+</p>
+</div>
+<div id="outline-container-org5e266e1" class="outline-4">
+<h4 id="org5e266e1">Code</h4>
+<div class="outline-text-4" id="text-org5e266e1">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: begin_info @@latex:\par\noindent\textbf{Info:} @@ @@html:&lt;div class="info"&gt;&lt;p&gt;@@</span>
+<span class="org-org-meta-line">#+MACRO: end_info @@latex:\par@@ @@html:&lt;/p&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org8bd5423" class="outline-4">
+<h4 id="org8bd5423">Parameters</h4>
+<div class="outline-text-4" id="text-org8bd5423">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org3d0b8bb" class="outline-4">
+<h4 id="org3d0b8bb">Examples</h4>
+<div class="outline-text-4" id="text-org3d0b8bb">
+<p>
+<div class="info"><p>
+<b>Info example</b> <br />
+Did you know&hellip;
+</p></div>
+</p>
+</div>
+</div>
+<div id="outline-container-org9208ddc" class="outline-4">
+<h4 id="org9208ddc">Remarks</h4>
+<div class="outline-text-4" id="text-org9208ddc">
+<p>
+You&rsquo;d better use a &ldquo;special block&rdquo;, such as:
+</p>
+
+<pre class="example" id="org971d2a4">
+#+begin_info
+*Info example* \\
+Did you know...
+#+end_info
+</pre>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-minipage" class="outline-3">
+<h3 id="minipage">Minipage macro</h3>
+<div class="outline-text-3" id="text-minipage">
+</div>
+<div id="outline-container-orgfe88618" class="outline-4">
+<h4 id="orgfe88618">Code</h4>
+<div class="outline-text-4" id="text-orgfe88618">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: begin_minipage @@latex:\begin{center}\begin{minipage}{0.95\linewidth}@@ @@html:&lt;div style="border:1px solid #aaaaaa;padding:10px;width:780px;margin-left:auto;margin-right:auto;"&gt;@@</span>
+<span class="org-org-meta-line">#+MACRO: end_minipage @@latex:\end{minipage}\end{center}@@ @@html:&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org215a464" class="outline-4">
+<h4 id="org215a464">Parameters</h4>
+</div>
+
+<div id="outline-container-orgc7bb8fa" class="outline-4">
+<h4 id="orgc7bb8fa">Examples</h4>
+<div class="outline-text-4" id="text-orgc7bb8fa">
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-note" class="outline-3">
+<h3 id="note">Note macro</h3>
+<div class="outline-text-3" id="text-note">
+</div>
+<div id="outline-container-org1e45315" class="outline-4">
+<h4 id="org1e45315">Code</h4>
+<div class="outline-text-4" id="text-org1e45315">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: begin_note @@latex:\begin{quote}\textbf{Note:} @@ @@html:&lt;div class="note"&gt;&lt;p&gt;@@</span>
+<span class="org-org-meta-line">#+MACRO: end_note @@latex:\end{quote}@@ @@html:&lt;/p&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org95de535" class="outline-4">
+<h4 id="org95de535">Parameters</h4>
+<div class="outline-text-4" id="text-org95de535">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org40309b3" class="outline-4">
+<h4 id="org40309b3">Examples</h4>
+<div class="outline-text-4" id="text-org40309b3">
+<p>
+<div class="note"><p>
+<b>Note example</b> <br />
+This is a useful note&hellip;
+</p></div>
+</p>
+</div>
+</div>
+<div id="outline-container-orgfb193a8" class="outline-4">
+<h4 id="orgfb193a8">Remarks</h4>
+<div class="outline-text-4" id="text-orgfb193a8">
+<p>
+You&rsquo;d better use a &ldquo;special block&rdquo;, such as:
+</p>
+
+<pre class="example" id="org22d9873">
+#+begin_note
+*Note example* \\
+This is a useful note...
+#+end_note
+</pre>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-panel" class="outline-3">
+<h3 id="panel">Panel macro</h3>
+<div class="outline-text-3" id="text-panel">
+</div>
+<div id="outline-container-org72a1f1e" class="outline-4">
+<h4 id="org72a1f1e">Code</h4>
+<div class="outline-text-4" id="text-org72a1f1e">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: begin_panel @@latex:\begin{quote}@@ @@html:&lt;div class="panel"&gt;&lt;p&gt;@@</span>
+<span class="org-org-meta-line">#+MACRO: end_panel @@latex:\end{quote}@@ @@html:&lt;/p&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+
+<p>
+XXX PanelHeader + PanelContent
+</p>
+</div>
+</div>
+<div id="outline-container-orgc2a8369" class="outline-4">
+<h4 id="orgc2a8369">Parameters</h4>
+<div class="outline-text-4" id="text-orgc2a8369">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb516998" class="outline-4">
+<h4 id="orgb516998">Examples</h4>
+<div class="outline-text-4" id="text-orgb516998">
+<p>
+<div class="panel"><p>
+<b>Panel example</b> <br />
+This is a formatted block of text&hellip;
+</p></div>
+</p>
+</div>
+</div>
+<div id="outline-container-org260073c" class="outline-4">
+<h4 id="org260073c">Remarks</h4>
+<div class="outline-text-4" id="text-org260073c">
+<p>
+You&rsquo;d better use a &ldquo;special block&rdquo;, such as:
+</p>
+
+<pre class="example" id="org762008b">
+#+begin_panel
+*Panel example* \\
+This is a formatted block of text...
+#+end_panel
+</pre>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-tip" class="outline-3">
+<h3 id="tip">Tip macro</h3>
+<div class="outline-text-3" id="text-tip">
+</div>
+<div id="outline-container-org5674ea0" class="outline-4">
+<h4 id="org5674ea0">Code</h4>
+<div class="outline-text-4" id="text-org5674ea0">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: begin_tip @@latex:\begin{quote}\textbf{Tip:} @@ @@html:&lt;div class="tip"&gt;&lt;p&gt;@@</span>
+<span class="org-org-meta-line">#+MACRO: end_tip @@latex:\end{quote}@@ @@html:&lt;/p&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf105280" class="outline-4">
+<h4 id="orgf105280">Parameters</h4>
+<div class="outline-text-4" id="text-orgf105280">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org32f71d9" class="outline-4">
+<h4 id="org32f71d9">Examples</h4>
+<div class="outline-text-4" id="text-org32f71d9">
+<p>
+<div class="tip"><p>
+<b>Tip example</b> <br />
+Try doing it this way&hellip;
+</p></div>
+</p>
+</div>
+</div>
+<div id="outline-container-orgf2bebcb" class="outline-4">
+<h4 id="orgf2bebcb">Remarks</h4>
+<div class="outline-text-4" id="text-orgf2bebcb">
+<p>
+You&rsquo;d better use a &ldquo;special block&rdquo;, such as:
+</p>
+
+<pre class="example" id="org8e46596">
+#+begin_tip
+*Tip example* \\
+Try doing it this way...
+#+end_tip
+</pre>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-warning" class="outline-3">
+<h3 id="warning">Warning macro</h3>
+<div class="outline-text-3" id="text-warning">
+</div>
+<div id="outline-container-orge7e3ac8" class="outline-4">
+<h4 id="orge7e3ac8">Code</h4>
+<div class="outline-text-4" id="text-orge7e3ac8">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: begin_warning @@latex:\begin{quote}\textbf{Warning:} @@ @@html:&lt;div class="warning"&gt;&lt;p&gt;@@</span>
+<span class="org-org-meta-line">#+MACRO: end_warning @@latex:\end{quote}@@ @@html:&lt;/p&gt;&lt;/div&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf09711a" class="outline-4">
+<h4 id="orgf09711a">Parameters</h4>
+<div class="outline-text-4" id="text-orgf09711a">
+<p>
+None.
+</p>
+</div>
+</div>
+<div id="outline-container-org6990f28" class="outline-4">
+<h4 id="org6990f28">Examples</h4>
+<div class="outline-text-4" id="text-org6990f28">
+<p>
+<div class="warning"><p>
+<b>Warning example</b> <br />
+Be careful! Check that you have&hellip;
+</p></div>
+</p>
+</div>
+</div>
+<div id="outline-container-org70957fd" class="outline-4">
+<h4 id="org70957fd">Remarks</h4>
+<div class="outline-text-4" id="text-org70957fd">
+<p>
+You&rsquo;d better use a &ldquo;special block&rdquo;, such as:
+</p>
+
+<pre class="example" id="org3d111aa">
+#+begin_warning
+*Warning example* \\
+Be careful! Check that you have...
+#+end_warning
+</pre>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-orga0eec9d" class="outline-3">
+<h3 id="orga0eec9d">Vertically aligning table row contents</h3>
+<div class="outline-text-3" id="text-orga0eec9d">
+<p>
+I&rsquo;m trying to create a simple two-column table. The left column will show images
+of symbols used in the document, and the right column will explain what those
+images mean.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<caption class="t-above"><span class="table-number">Table 1:</span> Document Symbols</caption>
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">This symbol indicates that the associated item is in a <i>normal</i> or <i>successful</i> state.</td>
+</tr>
+
+<tr>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">This symbol denotes a state of <i>concern</i> or <i>potential trouble</i> for the associated item.</td>
+</tr>
+
+<tr>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">This symbol indicates that the associated item is in a <i>severely troubled</i> or <i>non-functioning</i> state.</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-org88a1e8d" class="outline-2">
+<h2 id="org88a1e8d">Navigation and lists</h2>
+<div class="outline-text-2" id="text-org88a1e8d">
+<p>
+FIXME Problem with the tab title.
+</p>
+</div>
+<div id="outline-container-toc" class="outline-3">
+<h3 id="toc">Toc macro</h3>
+<div class="outline-text-3" id="text-toc">
+<p>
+Insert a customizable headlines table of contents (TOC) at the macro&rsquo;s location
+during export.
+</p>
+</div>
+<div id="outline-container-org56fc5df" class="outline-4">
+<h4 id="org56fc5df">Code</h4>
+<div class="outline-text-4" id="text-org56fc5df">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: toc (eval (concat "#+TOC: headlines " "$1" " " "$2"))</span>
+</code></pre>
+</div>
+
+<p>
+(Where $2 is optional and may contain additional <code>#+TOC</code> options such as
+<code>local</code> or <code>:target #CustomID</code>.)
+</p>
+</div>
+</div>
+<div id="outline-container-org8ae171b" class="outline-4">
+<h4 id="org8ae171b">Parameters</h4>
+<div class="outline-text-4" id="text-org8ae171b">
+<ol class="org-ol">
+<li>Number of headline <b>levels</b> to include (integer, e.g. <code>1</code>, <code>2</code>, <code>3</code>).</li>
+<li>(Optional) Extra option(s), such as <code>local</code> (for relative depth, showing only
+direct children of the current section) or <code>:target #CustomID</code>.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orga2e2971" class="outline-4">
+<h4 id="orga2e2971">Remarks</h4>
+<div class="outline-text-4" id="text-orga2e2971">
+<p>
+The <code>toc</code> macro expands to a full <code>#+TOC:</code> keyword line, so the table of contents
+appears as a block (<b>can&rsquo;t be inline</b> within a paragraph of text).
+</p>
+
+<p>
+You usually need to disable the default automatic TOC with
+<code>#+OPTIONS: toc:nil</code> (or <code>org-export-with-toc nil</code>) to avoid duplication.
+</p>
+
+<p>
+This macro is useful for placing TOCs at specific locations, inserting multiple
+TOCs, or creating local sub-TOCs.
+</p>
+</div>
+</div>
+<div id="outline-container-orge609b00" class="outline-4">
+<h4 id="orge609b00">Examples</h4>
+<div class="outline-text-4" id="text-orge609b00">
+<ul class="org-ul">
+<li><p>
+Simple global TOC with 3 levels:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">  #+OPTIONS: toc:nil</span>
+
+  <span class="org-org-macro">toc(3,)</span>
+</code></pre>
+</div></li>
+
+<li><p>
+Local TOC showing only direct children of a section:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-org"><code>  * My Section
+
+  <span class="org-org-macro">toc(1,local)</span>
+</code></pre>
+</div>
+
+<p>
+Shows only level-2 children of &ldquo;My Section&rdquo;.
+</p></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org65de77d" class="outline-4">
+<h4 id="org65de77d">See also</h4>
+<div class="outline-text-4" id="text-org65de77d">
+<p>
+<a href="https://orgmode.org/manual/Table-of-Contents.html">https://orgmode.org/manual/Table-of-Contents.html</a>
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-org669622d" class="outline-3">
+<h3 id="org669622d">Listing</h3>
+<div class="outline-text-3" id="text-org669622d">
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-orgddc4458" class="outline-2">
+<h2 id="orgddc4458">See also</h2>
+<div class="outline-text-2" id="text-orgddc4458">
+<p>
+Org mode Manual, Macro Replacement
+<a href="https://orgmode.org/manual/Macro-Replacement.html">https://orgmode.org/manual/Macro-Replacement.html</a>
+</p>
+
+<p>
+Org mode Manual, Backend-specific inline markup
+<a href="https://orgmode.org/manual/Backend-specific-syntax.html">https://orgmode.org/manual/Backend-specific-syntax.html</a>
+</p>
+</div>
+</div>
+<div id="outline-container-orgdf7730f" class="outline-2">
+<h2 id="orgdf7730f">Dev tools</h2>
+<div class="outline-text-2" id="text-orgdf7730f">
+</div>
+<div id="outline-container-twitter-share-link-button" class="outline-3">
+<h3 id="twitter-share-link-button">Twitter &ldquo;Share a link&rdquo;</h3>
+<div class="outline-text-3" id="text-twitter-share-link-button">
+<p>
+Add a &ldquo;Share a link&rdquo; button to your website.
+</p>
+</div>
+<div id="outline-container-org2d799b9" class="outline-4">
+<h4 id="org2d799b9">Code</h4>
+<div class="outline-text-4" id="text-org2d799b9">
+<div class="org-src-container">
+<pre class="src src-org"><code><span class="org-org-meta-line">#+MACRO: twitter-share-link-button @@html:&lt;script src="<a href="http://platform.twitter.com/widgets.js">http://platform.twitter.com/widgets.js</a>"&gt;&lt;/script&gt;&lt;a href="<a href="https://twitter.com/share">https://twitter.com/share</a>" class="twitter-share-button" data-via="$1"&gt;Tweet&lt;/a&gt;@@</span>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org4f0a285" class="outline-4">
+<h4 id="org4f0a285">Parameters</h4>
+<div class="outline-text-4" id="text-org4f0a285">
+<ol class="org-ol">
+<li>Username.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgb0b8fd9" class="outline-4">
+<h4 id="orgb0b8fd9">Examples</h4>
+<div class="outline-text-4" id="text-orgb0b8fd9">
+<p>
+Insert the Twitter &ldquo;Share a link&rdquo; button here:
+</p>
+
+<p>
+<script src="http://platform.twitter.com/widgets.js"></script><a href="https://twitter.com/share" class="twitter-share-button" data-via="f_niessen">Tweet</a>
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org7cccb3e" class="outline-2">
+<h2 id="org7cccb3e">Contributing</h2>
+<div class="outline-text-2" id="text-org7cccb3e">
+</div>
+<div id="outline-container-orgc2a6429" class="outline-3">
+<h3 id="orgc2a6429">Issues</h3>
+<div class="outline-text-3" id="text-orgc2a6429">
+<p>
+Report issues and suggest features and improvements on the <a href="https://github.com/fniessen/org-macros/issues/new">GitHub issue tracker</a>.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb2df760" class="outline-3">
+<h3 id="orgb2df760">Patches</h3>
+<div class="outline-text-3" id="text-orgb2df760">
+<p>
+I love contributions!  Patches under any form are always welcome!
+</p>
+</div>
+</div>
+<div id="outline-container-orgca8b538" class="outline-3">
+<h3 id="orgca8b538">Donations</h3>
+<div class="outline-text-3" id="text-orgca8b538">
+<p>
+If you use the org-macros project and feel it is making your life better and
+easier, you can show your appreciation and help support future development by
+making today a <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=VCVAS6KPDQ4JC&amp;lc=BE&amp;item_number=org%2dmacros&amp;currency_code=EUR&amp;bn=PP%2dDonationsBF%3abtn_donate_LG%2egif%3aNonHosted">donation</a> through PayPal.  Thank you!
+</p>
+
+<p>
+Regardless of the donations, org-macros will always be free both as in beer and
+as in speech.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org95bad7e" class="outline-2">
+<h2 id="org95bad7e">License</h2>
+<div class="outline-text-2" id="text-org95bad7e">
+<p>
+Copyright (C) 2014-2026 Fabrice Niessen. All rights reserved.
+</p>
+
+<p>
+Author: Fabrice Niessen <br />
+Keywords: org-mode macros
+</p>
+
+<p>
+This program is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+</p>
+
+<p>
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+</p>
+
+<p>
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <a href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>.
+</p>
+
+<a href="http://opensource.org/licenses/GPL-3.0">
+  <img src="http://img.shields.io/:license-gpl-blue.svg" alt=":license-gpl-blue.svg" />
+</a>
+
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VCVAS6KPDQ4JC&lc=BE&item_number=org%2dhtml%2dthemes&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_LG%2egif%3aNonHosted">
+  <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" alt="btn_donate_LG.gif" />
+</a>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Fabrice Niessen</p>
+</div>
+</body>
+</html>
