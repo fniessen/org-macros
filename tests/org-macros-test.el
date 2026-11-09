@@ -55,6 +55,49 @@
     (should (string-match-p "<span style=\"color: red\">[[:space:]]*colored text[[:space:]]*</span>"
                             output))))
 
+(ert-deftest org-macros-test-hl-backends ()
+  (let ((body "{{{hl(Highlighted text\\, including punctuation.)}}}")
+        (file (expand-file-name "README.org" org-macros-test-root)))
+    (should (string-match-p
+             (regexp-quote "\\hl{Highlighted text, including punctuation.}")
+             (org-macros-test-export 'latex body file)))
+    (should (string-match-p
+             (regexp-quote
+              "<span style=\"background-color:#FFFF00;\">Highlighted text, including punctuation.</span>")
+             (org-macros-test-export 'html body file)))))
+
+(ert-deftest org-macros-test-hl-latex-wraps ()
+  (skip-unless (executable-find "pdflatex"))
+  (let* ((directory (make-temp-file "org-macros-hl-" t))
+         (tex-file (expand-file-name "highlight.tex" directory))
+         (body (org-macros-test-export
+                'latex
+                "- Summary\n  - Visibility applies only if the {{{hl(activity setting 'AbWorkplaceReservations-ApplyVpaRestrictions')}}} is on."
+                (expand-file-name "README.org" org-macros-test-root))))
+    (unwind-protect
+        (progn
+          (with-temp-file tex-file
+            (insert "\\documentclass{article}\n"
+                    "\\usepackage{xcolor}\n\\usepackage{soul}\n"
+                    "\\begin{document}\n"
+                    "\\setbox0=\\vbox\\bgroup\n"
+                    "\\begin{minipage}{240pt}\n"
+                    body
+                    "\\end{minipage}\n\\egroup\n"
+                    "\\ifdim\\ht0>2\\baselineskip\\else\n"
+                    "\\errmessage{Expected highlighted text to wrap}\n\\fi\n"
+                    "\\box0\n\\end{document}\n"))
+          (with-temp-buffer
+            (let ((status (call-process
+                           "pdflatex" nil t nil
+                           "-interaction=nonstopmode" "-halt-on-error"
+                           (concat "-output-directory=" directory) tex-file)))
+              (should (equal status 0))))
+          (with-temp-buffer
+            (insert-file-contents (expand-file-name "highlight.log" directory))
+            (should-not (string-match-p "Overfull" (buffer-string)))))
+      (delete-directory directory t))))
+
 (ert-deftest org-macros-test-hex-colors-latex ()
   (let ((output (org-macros-test-export
                  'latex

@@ -11,8 +11,17 @@
 
 #+PROPERTY:  header-args :comments no :eval no :exports code :noweb yes :tangle org/setup/org-macros.setup
 
-#+SETUPFILE: ~/org/setup/html-theme-readtheorg.setup
 #+INCLUDE:   org/setup/org-macros.setup
+
+# HTML export.
+#+SETUPFILE: ~/org/setup/html-theme-readtheorg-home.setup
+
+# LaTeX export.
+#+LATEX_CLASS: report
+#+SETUPFILE: ~/org/setup/latex-listings.setup
+#+SETUPFILE: ~/org/setup/latex-admonitions.setup
+#+LATEX_HEADER: \usepackage{xcolor}
+#+LATEX_HEADER: \usepackage{soul}
 
 #+begin_export html
 <a href="http://opensource.org/licenses/GPL-3.0">
@@ -402,7 +411,7 @@ The ~bgcolor~ macro allows you to change the background color of a block of text
 *** Code
 
 #+begin_src org
-,#+MACRO: bgcolor @@latex:\colorbox{$1}{$2}@@ @@html:<div style="background-color: $1;">$2</div>@@
+,#+MACRO: bgcolor (eval (if (string-prefix-p "#" $1) (format "@@latex:\\colorbox[HTML]{%s}{%s}@@ @@html:<div style=\"background-color: %s;\">%s</div>@@" (substring $1 1) $2 $1 $2) (format "@@latex:\\colorbox{%s}{%s}@@ @@html:<div style=\"background-color: %s;\">%s</div>@@" $1 $2 $1 $2)))
 #+end_src
 
 *** Parameters
@@ -776,7 +785,7 @@ The ~color~ macro allows you to change the foreground color of inline text.
 *** Code
 
 #+begin_src org
-,#+MACRO: color @@html:<span style="color: $1">$2</span>@@ @@latex:\textcolor{$1}{$2}@@ @@odt:<text:span text:style-name="$1">$2</text:span>@@
+,#+MACRO: color (eval (if (string-prefix-p "#" $1) (format "@@html:<span style=\"color: %s\">%s</span>@@ @@latex:\\textcolor[HTML]{%s}{%s}@@ @@odt:<text:span text:style-name=\"%s\">%s</text:span>@@" $1 $2 (substring $1 1) $2 $1 $2) (format "@@html:<span style=\"color: %s\">%s</span>@@ @@latex:\\textcolor{%s}{%s}@@ @@odt:<text:span text:style-name=\"%s\">%s</text:span>@@" $1 $2 $1 $2 $1 $2)))
 #+end_src
 
 #+begin_warning
@@ -809,9 +818,9 @@ Common color names are supported by most Org exporters (HTML, LaTeX):
 
 You can also use hexadecimal color codes:
 
-{{{color(#FF0000, #FF0000)}}}
-{{{color(#00FF00, #00FF00)}}}
-{{{color(#0000FF, #0000FF)}}}
+{{{color(#FF0000, hex red)}}}
+{{{color(#00FF00, hex green)}}}
+{{{color(#0000FF, hex blue)}}}
 
 *** See also
 
@@ -917,7 +926,7 @@ The ~highlight~ macro allows you to change the background color of inline text.
 *** Code
 
 #+begin_src org
-,#+MACRO: highlight @@latex:\colorbox{$1}{$2}@@ @@html:<span style="background-color: $1;">$2</span>@@
+,#+MACRO: highlight (eval (if (string-prefix-p "#" $1) (format "@@latex:\\colorbox[HTML]{%s}{%s}@@ @@html:<span style=\"background-color: %s;\">%s</span>@@" (substring $1 1) $2 $1 $2) (format "@@latex:\\colorbox{%s}{%s}@@ @@html:<span style=\"background-color: %s;\">%s</span>@@" $1 $2 $1 $2)))
 #+end_src
 
 *** Parameters
@@ -942,9 +951,9 @@ Common color names are supported by most Org exporters (HTML, LaTeX):
 
 You can also use hexadecimal color codes:
 
-{{{highlight(#FF0000, #FF0000)}}}
-{{{highlight(#00FF00, #00FF00)}}}
-{{{highlight(#0000FF, #0000FF)}}}
+{{{highlight(#FF0000, hex red)}}}
+{{{highlight(#00FF00, hex green)}}}
+{{{highlight(#0000FF, hex blue)}}}
 
 *** See also
 
@@ -960,7 +969,8 @@ You can also use hexadecimal color codes:
 :END:
 
 The ~hl~ macro allows you to highlight text with a "neon marker" effect in both
-HTML and LaTeX exports.
+HTML and LaTeX exports. In LaTeX, highlighted text can wrap across lines and
+hyphenate instead of overflowing the margins.
 
 *** Code
 
@@ -970,9 +980,11 @@ HTML and LaTeX exports.
 
 *** Requirements
 
-For LaTeX or PDF export, the ~soul~ package must be loaded.
+For LaTeX or PDF export, load ~xcolor~ and ~soul~ so the text is highlighted
+in yellow rather than underlined.
 
 #+begin_src org :tangle no
+,#+LATEX_HEADER: \usepackage{xcolor}
 ,#+LATEX_HEADER: \usepackage{soul}
 #+end_src
 
@@ -984,11 +996,14 @@ Optionally, to ensure a yellow highlight color:
 
 *** Parameters
 
-1. The text to highlight.
+1. The text to highlight. Escape commas as ~\,~ so Org treats the text as a
+   single macro argument.
 
 *** Examples
 
 {{{hl(This information is important.)}}}
+
+{{{hl(This longer highlighted sentence can wrap across lines\, keeping all of the text readable within the page margins.)}}}
 
 *** See also
 
@@ -1750,10 +1765,10 @@ The ~image~ macro displays an image.
 
 *** Examples
 
-{{{image}}}
+{{{image(images/fixme.png)}}}
 
-| {{{image(a.png)}}} | {{{image(b.png)}}} |
-| {{{image(c.png)}}} | {{{image(d.png)}}} |
+| {{{image(images/fixme.png)}}} | {{{image(images/fixme.png)}}} |
+| {{{image(images/fixme.png)}}} | {{{image(images/fixme.png)}}} |
 
 -----
 
@@ -2148,6 +2163,8 @@ images mean.
 | {{{p(./GreenDot.png)}}}   | This symbol indicates that the associated item is in a /normal/ or /successful/ state.                 |
 | {{{p(./YellowDots.png)}}} | This symbol denotes a state of /concern/ or /potential trouble/ for the associated item.               |
 | {{{p(./RedDots.png)}}}    | This symbol indicates that the associated item is in a /severely troubled/ or /non-functioning/ state. |
+
+*************** TODO Insert PNG files
 
 -----
 

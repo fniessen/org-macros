@@ -8,9 +8,18 @@
 #+OPTIONS:   H:3 num:nil toc:2
 #+PROPERTY:  header-args :comments no :eval yes :exports code :noweb yes
 #+PROPERTY:  TEST_VALUE property-value
+
 #+INCLUDE:   ../org/setup/org-macros.setup
 
-#+SETUPFILE: ~/org/setup/html-theme-readtheorg.setup
+# HTML export.
+#+SETUPFILE: ~/org/setup/html-theme-readtheorg-home.setup
+
+# LaTeX export.
+#+LATEX_CLASS: report
+#+SETUPFILE: ~/org/setup/latex-listings.setup
+#+SETUPFILE: ~/org/setup/latex-admonitions.setup
+#+LATEX_HEADER: \usepackage{xcolor}
+#+LATEX_HEADER: \usepackage{soul}
 
 * Built-in macros
 
@@ -30,6 +39,7 @@
 - LaTeX color: {{{lcolor(blue, **formatted text**)}}}
 - Highlight: {{{highlight(yellow, highlighted text)}}}
 - Neon highlight: {{{hl(neon text)}}}
+- Wrapped neon highlight: {{{hl(This longer highlighted sentence can wrap across lines\, keeping all of the text readable within the page margins.)}}}
 - Fixme: {{{fixme}}}
 - Lorem ipsum: {{{loremipsum}}}
 - Newline: first{{{newline}}}second
